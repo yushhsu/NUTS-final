@@ -65,22 +65,22 @@ function renderProducts(categoryKey, page = 1) {
   const pageItems = filtered.slice((page - 1) * pageSize, page * pageSize);
 
   if (filtered.length === 0) {
-    productList.innerHTML = `<li class="col-12 p-2"><p class="text-muted">${category.name}目前沒有商品。</p></li>`;
+    productList.innerHTML = `<li class="col-12"><p class="emptyState">${category.name}目前沒有商品。</p></li>`;
   } else {
     productList.innerHTML = pageItems
       .map(
-        (item) => `<li class="col-lg-4 p-2 pt-0" id="${item.Id}">
-        <div class="card mb-3">
-            <img src="${url}${item.productImgCover}" class="cardImg" alt="${item.productName}" onerror="this.onerror=null;this.src='${fallbackImg}'">
-            <div class="card-content d-flex">
-                <div class="card-body">
-                    <h2 class="card-title h5">${item.productName}</h2>
-                    <p class="card-text text-decoration-line-through"><span class="visually-hidden">原價 </span>$${item.productOriPrice}</p>
-                    <p class="card-text"><span class="visually-hidden">特價 </span>$${item.productSpePrice}</p>
+        (item) => `<li class="col-md-6 col-xl-4" id="${item.Id}">
+        <article class="productCard">
+            <img src="${url}${item.productImgCover}" class="productCard-img" alt="${item.productName}" onerror="this.onerror=null;this.src='${fallbackImg}'">
+            <div class="productCard-body">
+                <div class="d-flex justify-content-between align-items-start gap-3">
+                    <h2 class="productCard-title">${item.productName}</h2>
+                    <p class="productCard-price"><span class="visually-hidden">特價 </span>$${item.productSpePrice}</p>
                 </div>
-                <a href="product.html?productId=${item.Id}" class="btn btn-primary align-self-center me-2 text-nowrap flex-shrink-0">選購</a>
+                <p class="productCard-oriPrice"><span class="visually-hidden">原價 </span><s>$${item.productOriPrice}</s></p>
+                <a href="product.html?productId=${item.Id}" class="btn btn-primary productCard-btn">選購</a>
             </div>
-        </div>
+        </article>
     </li>`
       )
       .join("");
@@ -90,9 +90,6 @@ function renderProducts(categoryKey, page = 1) {
   categoryNav.querySelectorAll("a").forEach((link) => {
     const isActive = link.dataset.category === categoryKey;
     link.classList.toggle("active", isActive);
-    link.classList.toggle("bg-primary", isActive);
-    link.classList.toggle("border-primary", isActive);
-    link.classList.toggle("text-primary", !isActive);
     if (isActive) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   });
@@ -146,5 +143,5 @@ axios
     renderProducts(categoryKey, page);
   })
   .catch(function () {
-    productList.innerHTML = `<li class="col-12 p-2"><p class="text-muted">商品資料暫時無法載入，請稍後再試。</p></li>`;
+    productList.innerHTML = `<li class="col-12"><p class="emptyState">商品資料暫時無法載入，請稍後再試。</p></li>`;
   });

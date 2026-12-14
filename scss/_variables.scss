@@ -1,0 +1,36 @@
+// Theme variables (loaded before Bootstrap) ---------
+// Palette: cream background, warm near-black ink, red accent
+
+$cream:   #fbf5ec;
+$ink:     #0d0c0b;
+$ink-2:   #1d1b19;
+$stone:   #b5aea4;
+$taupe:   #6b645b;
+$red:     #754514;
+
+$primary: $red;
+$theme-colors: (
+  "primary":   $red,
+  "secondary": #adb5bd,
+  "success":   #198754,
+  "info":      #0dcaf0,
+  "warning":   #f2e8c9,
+  "danger":    #dc3545,
+  "light":     $cream,
+  "dark":      $ink
+);
+
+$body-bg:    $cream;
+$body-color: $ink;
+$link-color: $red;
+$link-hover-color: darken($red, 10%);
+
+$font-family-sans-serif: "DM Sans", "Noto Sans TC", system-ui, -apple-system, "Segoe UI", sans-serif;
+$headings-font-family:   "Bodoni Moda", "Noto Serif TC", serif;
+$headings-font-weight:   700;
+
+$border-radius:    6px;
+$border-radius-sm: 4px;
+$border-radius-lg: 8px;
+
+$btn-font-weight: 700;

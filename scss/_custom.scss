@@ -1,5 +1,3 @@
-
-
 // nav logo---------
 .svg {
     width: 12%;
@@ -10,24 +8,12 @@
     width: 120px;
 }
 
-
-body {
-    font-family: "cwTeXYem", sans-serif;
-}
-
-// body {
-//     font-family: 'cwTeXYen', sans-serif;
-//     /* font-family: "Noto Sans TC", sans-serif; */
-//     font-weight: 800;
-//   }
-
 a {
-    text-decoration:none;
+    text-decoration: none;
 }
 
-.btn-facebook{
-    
-    color:white;
+.btn-facebook {
+    color: white;
     background-color: $blue-600;
 }
 
@@ -40,3 +26,265 @@ a {
     min-height: 44px;
 }
 
+// ===== Theme =====================================================
+
+body {
+    font-family: $font-family-sans-serif;
+    background-color: $cream;
+    color: $ink;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+    font-family: $headings-font-family;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+// small uppercase label style (buttons, nav, tags)
+%label {
+    font-family: "DM Sans", "Noto Sans TC", sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.btn {
+    @extend %label;
+    padding: 0.625rem 1.125rem;
+}
+
+.btn.icon-link {
+    padding: 0;
+    letter-spacing: 0;
+    text-transform: none; // keeps Material Icons ligatures working
+}
+
+.script {
+    font-family: "Pinyon Script", cursive;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+    color: $red;
+}
+
+// header / nav ---------
+header.bg-light {
+    background-color: $cream !important;
+}
+
+.navbar .nav-link {
+    @extend %label;
+    color: $ink !important;
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+    white-space: nowrap;
+
+    &:hover,
+    &:focus-visible {
+        color: $red !important;
+    }
+}
+
+.navbar .form-control {
+    border-radius: $border-radius;
+    border-color: rgba($ink, 0.15);
+    background-color: rgba(#fff, 0.6);
+}
+
+// ticker band ---------
+.ticker {
+    overflow: hidden;
+    background-color: $red;
+    color: #fff;
+    white-space: nowrap;
+    padding: 0.75rem 0;
+
+    &-track {
+        display: inline-flex;
+        animation: ticker 30s linear infinite;
+    }
+
+    span {
+        font-family: $headings-font-family;
+        font-weight: 700;
+        font-size: 1rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        padding-right: 2rem;
+    }
+}
+
+@keyframes ticker {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ticker-track { animation: none; }
+}
+
+// product section (dark) ---------
+.productSection {
+    background-color: $ink;
+    color: #fff;
+    padding: 4rem 0 3rem;
+
+    &-heading {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0 1rem;
+        margin-bottom: 2.5rem;
+
+        h1 {
+            font-size: clamp(2.25rem, 5vw, 3.5rem);
+            line-height: 1;
+            margin: 0;
+            color: #fff;
+        }
+
+        .script {
+            font-size: clamp(2.25rem, 5vw, 3.5rem);
+            line-height: 1;
+            color: lighten($red, 35%); // lighter tint so it stays readable on the dark background
+        }
+    }
+}
+
+.categoryNav {
+    .list-group-item {
+        @extend %label;
+        background-color: transparent;
+        color: $stone;
+        border: 0;
+        border-bottom: 1px solid rgba(#fff, 0.12);
+        border-radius: 0 !important;
+        padding: 0.875rem 0;
+        text-align: left;
+
+        &:hover,
+        &:focus-visible {
+            color: #fff;
+            background-color: transparent;
+        }
+
+        &.active {
+            color: #fff;
+            background-color: transparent;
+            border-bottom-color: $red;
+        }
+    }
+}
+
+.productCard {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background-color: $ink-2;
+    border-radius: $border-radius-lg;
+    padding: 0.75rem;
+
+    &-img {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        border-radius: $border-radius;
+        background-color: #fff;
+    }
+
+    &-body {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        padding: 1rem 0.25rem 0.25rem;
+    }
+
+    &-title {
+        font-size: 1.125rem;
+        line-height: 1.3;
+        color: #fff;
+        margin: 0;
+    }
+
+    &-price {
+        font-family: $headings-font-family;
+        font-weight: 700;
+        font-size: 1.25rem;
+        color: #fff;
+        margin: 0;
+        white-space: nowrap;
+    }
+
+    &-oriPrice {
+        font-size: 0.875rem;
+        color: $stone;
+        margin: 0.25rem 0 1rem;
+    }
+
+    &-btn {
+        margin-top: auto;
+        align-self: flex-start;
+    }
+}
+
+.productSection .pagination {
+    .page-link {
+        background-color: transparent;
+        border-color: rgba(#fff, 0.2);
+        color: #fff;
+        min-width: 44px;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .page-item.active .page-link {
+        background-color: $red;
+        border-color: $red;
+    }
+
+    .page-item.disabled .page-link {
+        color: rgba(#fff, 0.35);
+    }
+}
+
+.emptyState {
+    color: $stone;
+}
+
+// footer ---------
+footer.bg-primary {
+    background-color: $ink-2 !important;
+    position: relative;
+    overflow: hidden;
+
+    h2, .h4 {
+        color: #fff;
+    }
+
+    .list-group-item {
+        @extend %label;
+        border-color: rgba(#fff, 0.12);
+        color: $stone !important;
+    }
+
+    a {
+        color: #fff !important;
+    }
+
+    &::after {
+        content: "品辰歲月" / "";
+        display: block;
+        font-family: $headings-font-family;
+        font-weight: 900;
+        font-size: clamp(4rem, 16vw, 13rem);
+        line-height: 1;
+        text-align: center;
+        color: #fff;
+        margin-top: 1rem;
+        margin-bottom: -0.08em;
+    }
+}

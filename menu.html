@@ -6,6 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="shortcut icon" href="https://tastynuts.rocket-coding.com/favicon.ico">
     <title>美味堅果 - 品辰歲月 </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@700;900&family=DM+Sans:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&family=Pinyon+Script&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="scss/all.css">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 
@@ -86,43 +89,42 @@
 
     <main>
 
-    <div class="container my-3 ">
-        <h1 class="visually-hidden" id="categoryTitle">全部商品</h1>
-        <p class="visually-hidden" id="resultStatus" aria-live="polite"></p>
-        <div class="row sidebar ">
-            
-            <nav class="list-group col-md-2 text-center d-none d-lg-block categoryNav" aria-label="商品分類">
-                <a href="menu.html" class="list-group-item list-group-item-action" data-category="all">全部商品</a>
-                <a href="menu.html?category=cashew" class="list-group-item list-group-item-action" data-category="cashew">腰果系列</a>
-                <a href="menu.html?category=nuts" class="list-group-item list-group-item-action" data-category="nuts">堅果系列</a>
-                <a href="menu.html?category=gift" class="list-group-item list-group-item-action" data-category="gift">禮盒系列</a>
-            </nav>
-            
-            <div class="col-lg-10 mx-auto">
-                <ul class="row flex-wrap list-unstyled productWrap">
-                    
-                    <li class="col-lg-4 p-2 pt-0 ">
-                        <div class="card mb-3"  >
-                            <img src="./image/origen-L.jpg" class="cardImg" alt="原味腰果-380ml">
-                            <div class="card-content d-flex ">
-                                <div class="card-body ">
-                                    <h2 class="card-title h5">原味腰果-380ml</h2>
-                                    <p class="card-text">$480</p>
-                                </div>
-                                <a href="product.html" class="btn btn-primary  align-self-center me-2 ">選購</a>
-                            </div>
-                        </div>
-                    </li>
-                    
-                            
-                </ul>
-                <!-- <頁數按鍵> -->
+    <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+            <span>品辰歲月 · 天然養生堅果系列 · Tasty Nuts ·</span><span>品辰歲月 · 天然養生堅果系列 · Tasty Nuts ·</span><span>品辰歲月 · 天然養生堅果系列 · Tasty Nuts ·</span>
+            <span>品辰歲月 · 天然養生堅果系列 · Tasty Nuts ·</span><span>品辰歲月 · 天然養生堅果系列 · Tasty Nuts ·</span><span>品辰歲月 · 天然養生堅果系列 · Tasty Nuts ·</span>
+        </div>
+    </div>
+
+    <section class="productSection">
+        <div class="container">
+            <div class="productSection-heading">
+                <h1 id="categoryTitle">全部商品</h1>
+                <span class="script" aria-hidden="true">Tasty Nuts</span>
+            </div>
+            <p class="visually-hidden" id="resultStatus" aria-live="polite"></p>
+
+            <div class="row">
+                <nav class="col-lg-2 d-none d-lg-block mb-4" aria-label="商品分類">
+                    <div class="list-group categoryNav">
+                        <a href="menu.html" class="list-group-item list-group-item-action" data-category="all">全部商品</a>
+                        <a href="menu.html?category=cashew" class="list-group-item list-group-item-action" data-category="cashew">腰果系列</a>
+                        <a href="menu.html?category=nuts" class="list-group-item list-group-item-action" data-category="nuts">堅果系列</a>
+                        <a href="menu.html?category=gift" class="list-group-item list-group-item-action" data-category="gift">禮盒系列</a>
+                    </div>
+                </nav>
+
+                <div class="col-lg-10">
+                    <ul class="row g-3 list-unstyled productWrap"></ul>
+
+                    <nav class="d-flex justify-content-end mt-4" aria-label="商品分頁">
+                        <ul class="pagination mb-0" id="pagination"></ul>
+                    </nav>
+                </div>
             </div>
         </div>
-        <nav class="d-flex justify-content-end mb-3" aria-label="商品分頁">
-            <ul class="pagination mb-0" id="pagination"></ul>
-        </nav>
-    </div>
+    </section>
+
     </main>
 
     <footer class="bg-primary">
