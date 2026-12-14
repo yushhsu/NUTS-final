@@ -146,6 +146,9 @@ header.bg-light {
         }
 
         .script {
+            font-family: $headings-font-family; // same typeface as the prices
+            font-weight: 700;
+            letter-spacing: -0.02em;
             font-size: clamp(2.25rem, 5vw, 3.5rem);
             line-height: 1;
             color: lighten($red, 35%); // lighter tint so it stays readable on the dark background

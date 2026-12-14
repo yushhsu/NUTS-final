@@ -11248,6 +11248,9 @@ header.bg-light {
   color: #fff;
 }
 .productSection-heading .script {
+  font-family: "Bodoni Moda", "Noto Serif TC", serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   font-size: clamp(2.25rem, 5vw, 3.5rem);
   line-height: 1;
   color: #e39e59;
