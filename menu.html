@@ -38,9 +38,9 @@
         
                                     <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
                                         <li><a class="dropdown-item" href="menu.html">全部商品</a></li>
-                                        <li><a class="dropdown-item" href="#">腰果系列</a></li>
-                                        <li><a class="dropdown-item" href="#">堅果系列</a></li>
-                                        <li><a class="dropdown-item" href="#">禮盒系列</a></li>
+                                        <li><a class="dropdown-item" href="menu.html?category=cashew">腰果系列</a></li>
+                                        <li><a class="dropdown-item" href="menu.html?category=nuts">堅果系列</a></li>
+                                        <li><a class="dropdown-item" href="menu.html?category=gift">禮盒系列</a></li>
                                     </ul>
                                 </li>
                                 <li class="nav-item"><a class="nav-link" href="recipes.html">美味堅果</a></li>
@@ -87,15 +87,16 @@
     <main>
 
     <div class="container my-3 ">
-        <h1 class="visually-hidden">全部商品</h1>
+        <h1 class="visually-hidden" id="categoryTitle">全部商品</h1>
+        <p class="visually-hidden" id="resultStatus" aria-live="polite"></p>
         <div class="row sidebar ">
             
-            <div class="list-group col-md-2 text-center d-none d-lg-block">
-                <a href="#" class="list-group-item list-group-item-action active bg-primary border border-primary" aria-current="true">全部商品</a>
-                <a href="#" class="list-group-item list-group-item-action text-primary">腰果系列</a>
-                <a href="#" class="list-group-item list-group-item-action text-primary">堅果系列</a>
-                <a href="#" class="list-group-item list-group-item-action text-primary">禮盒系列</a>
-            </div>
+            <nav class="list-group col-md-2 text-center d-none d-lg-block categoryNav" aria-label="商品分類">
+                <a href="menu.html" class="list-group-item list-group-item-action" data-category="all">全部商品</a>
+                <a href="menu.html?category=cashew" class="list-group-item list-group-item-action" data-category="cashew">腰果系列</a>
+                <a href="menu.html?category=nuts" class="list-group-item list-group-item-action" data-category="nuts">堅果系列</a>
+                <a href="menu.html?category=gift" class="list-group-item list-group-item-action" data-category="gift">禮盒系列</a>
+            </nav>
             
             <div class="col-lg-10 mx-auto">
                 <ul class="row flex-wrap list-unstyled productWrap">
