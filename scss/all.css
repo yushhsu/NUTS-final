@@ -11966,3 +11966,11 @@ a {
   background-color: #0a58ca;
 }
 /*# sourceMappingURL=all.css.map */
+.icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+

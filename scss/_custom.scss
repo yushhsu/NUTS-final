@@ -30,3 +30,13 @@ a {
     color:white;
     background-color: $blue-600;
 }
+
+// a11y: touch targets ---------
+.icon-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+}
+

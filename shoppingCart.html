@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon " href = "https://tastynuts.rocket-coding.com/favicon.ico?time=@DateTime.Now.ToString("yyyyMMddHHmmss")">
+    <link rel="shortcut icon" href="https://tastynuts.rocket-coding.com/favicon.ico">
     <title>確認購物車</title>
     <link rel="stylesheet" href="scss/all.css">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
@@ -17,17 +17,14 @@
         <div class="row">
             <nav class="navbar navbar-expand-lg navbar-light   ">
                 <div class="container-fluid">
-                    <a class="navbar-brand svg" href="#"><img class="logo " src="./image/logo-03.svg"></a> 
+                    <a class="navbar-brand svg" href="#"><img class="logo" src="./image/logo-03.svg" alt="品辰歲月 Tasty Nuts"></a> 
 
                     <div class="d-flex flex-row-reverse align-items-center">
                         <button class="navbar-toggler " type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
                             <span class="navbar-toggler-icon"></span>
                         </button>
 
-                        <button  class="btn ps-3 bd-highlight d-block d-lg-none" > 
-                            <a href="shoppingCart.html"><span class="material-icons primary ">shopping_cart </span></a>
-                            
-                        </button>
+                        <a href="shoppingCart.html" class="btn ps-3 bd-highlight d-block d-lg-none icon-link text-primary" aria-label="購物車"><span class="material-icons primary" aria-hidden="true">shopping_cart</span></a>
                     </div>
 
 
@@ -56,19 +53,13 @@
 
                         <form class="d-flex ms-auto" >
                             <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
-                            <span class="material-icons my-auto primary " >search</span>
+                            <button type="submit" class="btn p-0 my-auto icon-link" aria-label="搜尋"><span class="material-icons primary" aria-hidden="true">search</span></button>
                         </form> 
 
                         
                             
-                                <button class="btn my-auto ps-3  my-auto p-0 d-none d-lg-block">
-                                    <a href="memberfile.html"><span class="material-icons primary ">account_circle</span></a>
-                                    
-                                </button>
-                                <button  class="btn ps-3 bd-highlight d-none d-lg-block" > 
-                                    <a href="shoppingCart.html"><span class="material-icons primary ">shopping_cart </span></a>
-                                    
-                                </button>
+                                <a href="memberfile.html" class="btn my-auto ps-3 my-auto p-0 d-none d-lg-block icon-link text-primary" aria-label="會員中心"><span class="material-icons primary" aria-hidden="true">account_circle</span></a>
+                                <a href="shoppingCart.html" class="btn ps-3 bd-highlight d-none d-lg-block icon-link text-primary" aria-label="購物車"><span class="material-icons primary" aria-hidden="true">shopping_cart</span></a>
                             
                         
                         
@@ -85,6 +76,8 @@
 
     <!-- Benner---------------------------------- -->
     </header>
+
+    <main>
 
     <div class="container my-5">
         <div class="progress h-25 rounded-pill  ">
@@ -168,6 +161,7 @@
             <a class="btn btn-primary" href="shipping.html" role="button">下一步</a>
         </div> -->
     </div>
+    </main>
 
 
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
