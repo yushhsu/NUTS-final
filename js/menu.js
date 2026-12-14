@@ -27,7 +27,7 @@ axios
       console.log(item);
       str += `<li class="col-lg-4 p-2 pt-0 " id="${item.Id}">
         <div class="card mb-3"  >
-            <img src="${url}${item.productImgCover}" class="cardImg" alt="${item.productName}">
+            <img src="${url}${item.productImgCover}" class="cardImg" alt="${item.productName}" onerror="this.onerror=null;this.src='./image/origen-L.jpg'">
             <div class="card-content d-flex ">
                 <div class="card-body ">
                     <h2 class="card-title h5">${item.productName}</h2>
