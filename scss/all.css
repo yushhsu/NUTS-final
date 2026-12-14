@@ -11230,8 +11230,8 @@ header.bg-light {
   }
 }
 .productSection {
-  background-color: #0d0c0b;
-  color: #fff;
+  background-color: #fff;
+  color: #4a2c0d;
   padding: 4rem 0 3rem;
 }
 .productSection-heading {
@@ -11245,7 +11245,7 @@ header.bg-light {
   font-size: clamp(2.25rem, 5vw, 3.5rem);
   line-height: 1;
   margin: 0;
-  color: #fff;
+  color: #4a2c0d;
 }
 .productSection-heading .script {
   font-family: "Bodoni Moda", "Noto Serif TC", serif;
@@ -11253,24 +11253,24 @@ header.bg-light {
   letter-spacing: -0.02em;
   font-size: clamp(2.25rem, 5vw, 3.5rem);
   line-height: 1;
-  color: #e39e59;
+  color: #a0703c;
 }
 
 .categoryNav .list-group-item {
   background-color: transparent;
-  color: #b5aea4;
+  color: #6b645b;
   border: 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(13, 12, 11, 0.12);
   border-radius: 0 !important;
   padding: 0.875rem 0;
   text-align: left;
 }
 .categoryNav .list-group-item:hover, .categoryNav .list-group-item:focus-visible {
-  color: #fff;
+  color: #754514;
   background-color: transparent;
 }
 .categoryNav .list-group-item.active {
-  color: #fff;
+  color: #754514;
   background-color: transparent;
   border-bottom-color: #754514;
 }
@@ -11279,7 +11279,7 @@ header.bg-light {
   height: 100%;
   display: flex;
   flex-direction: column;
-  background-color: #1d1b19;
+  background-color: #fbf5ec;
   border-radius: 8px;
   padding: 0.75rem;
 }
@@ -11299,20 +11299,20 @@ header.bg-light {
 .productCard-title {
   font-size: 1.125rem;
   line-height: 1.3;
-  color: #fff;
+  color: #4a2c0d;
   margin: 0;
 }
 .productCard-price {
   font-family: "Bodoni Moda", "Noto Serif TC", serif;
   font-weight: 700;
   font-size: 1.25rem;
-  color: #fff;
+  color: #754514;
   margin: 0;
   white-space: nowrap;
 }
 .productCard-oriPrice {
   font-size: 0.875rem;
-  color: #b5aea4;
+  color: #6b645b;
   margin: 0.25rem 0 1rem;
 }
 .productCard-btn {
@@ -11322,8 +11322,8 @@ header.bg-light {
 
 .productSection .pagination .page-link {
   background-color: transparent;
-  border-color: rgba(255, 255, 255, 0.2);
-  color: #fff;
+  border-color: rgba(13, 12, 11, 0.15);
+  color: #754514;
   min-width: 44px;
   min-height: 44px;
   display: flex;
@@ -11333,29 +11333,35 @@ header.bg-light {
 .productSection .pagination .page-item.active .page-link {
   background-color: #754514;
   border-color: #754514;
+  color: #fff;
 }
 .productSection .pagination .page-item.disabled .page-link {
-  color: rgba(255, 255, 255, 0.35);
+  color: rgba(13, 12, 11, 0.3);
 }
 
 .emptyState {
-  color: #b5aea4;
+  color: #6b645b;
 }
 
 footer.bg-primary {
-  background-color: #1d1b19 !important;
+  background-color: #fff !important;
+  color: #4a2c0d !important;
+  border-top: 1px solid rgba(13, 12, 11, 0.1);
   position: relative;
   overflow: hidden;
 }
-footer.bg-primary h2, footer.bg-primary .h2, footer.bg-primary .h4 {
-  color: #fff;
+footer.bg-primary .text-white {
+  color: #4a2c0d !important;
+}
+footer.bg-primary h2, footer.bg-primary .h2, footer.bg-primary .h4, footer.bg-primary .h5 {
+  color: #4a2c0d;
 }
 footer.bg-primary .list-group-item {
-  border-color: rgba(255, 255, 255, 0.12);
-  color: #b5aea4 !important;
+  border-color: rgba(13, 12, 11, 0.12);
+  color: #6b645b !important;
 }
 footer.bg-primary a {
-  color: #fff !important;
+  color: #754514 !important;
 }
 footer.bg-primary::after {
   content: "品辰歲月"/"";
@@ -11365,7 +11371,7 @@ footer.bg-primary::after {
   font-size: clamp(4rem, 16vw, 13rem);
   line-height: 1;
   text-align: center;
-  color: #fff;
+  color: #754514;
   margin-top: 1rem;
   margin-bottom: -0.08em;
 }

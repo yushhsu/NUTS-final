@@ -127,8 +127,8 @@ header.bg-light {
 
 // product section (dark) ---------
 .productSection {
-    background-color: $ink;
-    color: #fff;
+    background-color: #fff;
+    color: $brown-dark;
     padding: 4rem 0 3rem;
 
     &-heading {
@@ -142,7 +142,7 @@ header.bg-light {
             font-size: clamp(2.25rem, 5vw, 3.5rem);
             line-height: 1;
             margin: 0;
-            color: #fff;
+            color: $brown-dark;
         }
 
         .script {
@@ -151,7 +151,7 @@ header.bg-light {
             letter-spacing: -0.02em;
             font-size: clamp(2.25rem, 5vw, 3.5rem);
             line-height: 1;
-            color: lighten($red, 35%); // lighter tint so it stays readable on the dark background
+            color: $brown-light;
         }
     }
 }
@@ -160,21 +160,21 @@ header.bg-light {
     .list-group-item {
         @extend %label;
         background-color: transparent;
-        color: $stone;
+        color: $taupe;
         border: 0;
-        border-bottom: 1px solid rgba(#fff, 0.12);
+        border-bottom: 1px solid rgba($ink, 0.12);
         border-radius: 0 !important;
         padding: 0.875rem 0;
         text-align: left;
 
         &:hover,
         &:focus-visible {
-            color: #fff;
+            color: $red;
             background-color: transparent;
         }
 
         &.active {
-            color: #fff;
+            color: $red;
             background-color: transparent;
             border-bottom-color: $red;
         }
@@ -185,7 +185,7 @@ header.bg-light {
     height: 100%;
     display: flex;
     flex-direction: column;
-    background-color: $ink-2;
+    background-color: $cream;
     border-radius: $border-radius-lg;
     padding: 0.75rem;
 
@@ -207,7 +207,7 @@ header.bg-light {
     &-title {
         font-size: 1.125rem;
         line-height: 1.3;
-        color: #fff;
+        color: $brown-dark;
         margin: 0;
     }
 
@@ -215,14 +215,14 @@ header.bg-light {
         font-family: $headings-font-family;
         font-weight: 700;
         font-size: 1.25rem;
-        color: #fff;
+        color: $red;
         margin: 0;
         white-space: nowrap;
     }
 
     &-oriPrice {
         font-size: 0.875rem;
-        color: $stone;
+        color: $taupe;
         margin: 0.25rem 0 1rem;
     }
 
@@ -235,8 +235,8 @@ header.bg-light {
 .productSection .pagination {
     .page-link {
         background-color: transparent;
-        border-color: rgba(#fff, 0.2);
-        color: #fff;
+        border-color: rgba($ink, 0.15);
+        color: $red;
         min-width: 44px;
         min-height: 44px;
         display: flex;
@@ -247,35 +247,42 @@ header.bg-light {
     .page-item.active .page-link {
         background-color: $red;
         border-color: $red;
+        color: #fff;
     }
 
     .page-item.disabled .page-link {
-        color: rgba(#fff, 0.35);
+        color: rgba($ink, 0.3);
     }
 }
 
 .emptyState {
-    color: $stone;
+    color: $taupe;
 }
 
 // footer ---------
 footer.bg-primary {
-    background-color: $ink-2 !important;
+    background-color: #fff !important;
+    color: $brown-dark !important;
+    border-top: 1px solid rgba($ink, 0.1);
     position: relative;
     overflow: hidden;
 
-    h2, .h4 {
-        color: #fff;
+    .text-white {
+        color: $brown-dark !important;
+    }
+
+    h2, .h4, .h5 {
+        color: $brown-dark;
     }
 
     .list-group-item {
         @extend %label;
-        border-color: rgba(#fff, 0.12);
-        color: $stone !important;
+        border-color: rgba($ink, 0.12);
+        color: $taupe !important;
     }
 
     a {
-        color: #fff !important;
+        color: $red !important;
     }
 
     &::after {
@@ -286,7 +293,7 @@ footer.bg-primary {
         font-size: clamp(4rem, 16vw, 13rem);
         line-height: 1;
         text-align: center;
-        color: #fff;
+        color: $red;
         margin-top: 1rem;
         margin-bottom: -0.08em;
     }
