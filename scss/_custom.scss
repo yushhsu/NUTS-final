@@ -289,13 +289,12 @@ footer.bg-primary {
         content: "品辰歲月" / "";
         display: block;
         font-family: $headings-font-family;
-        font-weight: 900;
-        font-size: clamp(4rem, 16vw, 13rem);
-        line-height: 1;
+        font-weight: 700;
+        font-size: 1.25rem; // same size as the footer contact lines (.h5)
+        line-height: 1.2;
         text-align: center;
         color: $red;
-        margin-top: 1rem;
-        margin-bottom: -0.08em;
+        padding: 0.5rem 0 2rem;
     }
 }
 
