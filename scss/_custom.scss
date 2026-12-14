@@ -291,3 +291,17 @@ footer.bg-primary {
         margin-bottom: -0.08em;
     }
 }
+
+// d-block / d-lg-block set display:block, which drops the flex centering
+// of .icon-link and pushes the icon to the top of its 44px box
+@include media-breakpoint-down(lg) {
+    .icon-link.d-block {
+        display: inline-flex !important;
+    }
+}
+
+@include media-breakpoint-up(lg) {
+    .icon-link.d-lg-block {
+        display: inline-flex !important;
+    }
+}

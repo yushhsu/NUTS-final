@@ -11369,3 +11369,14 @@ footer.bg-primary::after {
   margin-top: 1rem;
   margin-bottom: -0.08em;
 }
+
+@media (max-width: 991.98px) {
+  .icon-link.d-block {
+    display: inline-flex !important;
+  }
+}
+@media (min-width: 992px) {
+  .icon-link.d-lg-block {
+    display: inline-flex !important;
+  }
+}
