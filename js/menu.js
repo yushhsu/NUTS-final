@@ -9,14 +9,13 @@ const pagination = document.querySelector("#pagination");
 const pageSize = 6; // 每頁顯示幾項商品
 
 // API 沒有分類欄位，所以用商品名稱判斷分類
+const isGift = (name) => name.includes("禮盒") || name.includes("隨身包");
+const isCashew = (name) => name.includes("腰果") && !isGift(name);
 const categories = {
   all: { name: "全部商品", match: () => true },
-  cashew: { name: "腰果系列", match: (name) => name.includes("腰果") },
-  gift: { name: "禮盒系列", match: (name) => name.includes("禮盒") },
-  nuts: {
-    name: "堅果系列",
-    match: (name) => !name.includes("腰果") && !name.includes("禮盒"),
-  },
+  cashew: { name: "腰果系列", match: isCashew },
+  gift: { name: "禮盒系列", match: isGift },
+  nuts: { name: "堅果系列", match: (name) => !isCashew(name) && !isGift(name) },
 };
 
 let products = [];
