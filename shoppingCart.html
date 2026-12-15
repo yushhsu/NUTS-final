@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@700;900&family=DM+Sans:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&family=Pinyon+Script&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="scss/all.css">
+    <link rel="stylesheet" href="scss/all.css?v=20261215c">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 
 </head>
@@ -89,87 +89,20 @@
         <div class="progress-bar bg-secondary" style="width: 40%"><h5 class="mb-0 py-2">資料確認</h5></div>
         </div>
 
-        <div class="col">
-            <table class="table">
-                <thead class="shoppingCartTable">
-                    <tr>
-                        <th class="w-25">商品明細</th>
-                        <th scope="col">商品明細</th>
-                        <th scope="col">價格</th>
-                        <th scope="col">數量</th>
-                        <th scope="col">小計</th>
-                        <th scope="col">庫存</th>
-                        <th scope="col">變更</th>
-                    </tr>
-                </thead>
-                
-                <tbody class="shoppingCartList"  id="listDiv">
-                    <!-- <tr class ="lists" data-num="num">
-                        <th class="w-25"><img src="./image/origen-L.jpg" alt="" class="d-flex align-self-center " style="width: 20%;"></th>
-                        <th scope="col">原味腰果</th>
-                        <th scope="col">480</th>
-                        <th scope="col">２</th>
-                        <th scope="col">1440</th>
-                        <th scope="col">有</th>
-                        <th class="col"><button class="btnDelete btn btn-primary align-content-sm-center align-self-center " type="submit">刪除</button></th>
-                    </tr> 
-                    <tr >
-                    <th class="w-25"><img src="./image/origen-L.jpg" alt="" class="align-self-center " style="width: 20%;"></th>
-                    <th scope="col">原味腰果</th>
-                    <th scope="col">480</th>
-                    <th scope="col">３</th>
-                    <th scope="col">1440</th>
-                    <th scope="col">有</th>
-                    <th class="col"><button class="btnDelete btn btn-primary align-content-sm-center align-self-center " type="submit">刪除</button></th>
-                </tr>
-                <tr>
-                    <th class=""><img src="./image/origen-L.jpg" alt="" class="align-self-center " style="width: 20%;"></th>
-                    <th scope="col">原味腰果</th>
-                    <th scope="col">480</th>
-                    <th scope="col">４</th>
-                    <th scope="col">1440</th>
-                    <th scope="col">有</th>
-                    <th class="col"><button class="btnDelete btn btn-primary align-content-sm-center align-self-center " type="submit">刪除</button></th>
-                </tr> -->
-                </tbody>
-            </table>
-        </div>
+        <h1 class="visually-hidden">購物車</h1>
+        <div class="cartView mt-4" aria-live="polite"></div>
 
     </div>
     
 
-    <div class="countingPrice container mx-auto">
-    <!-- <div class="row  pt-3 ">
-            <p class="col-md-9 text-end">共Ｎ項商品, 共Ｎ+2個，總金額NT$</p>
-            <p class="col-md-2 text-center">960</p>
-            <p class="col-md-1 text-center">元</p>
-        </div>
-        <div class="row  pt-3 ">
-            <p class="col-md-9 text-end">訂單金額小記NT$</p>
-            <p class="col-md-2 text-center">1980</p>
-            <p class="col-md-1 text-center">元</p>
-        </div>
-        <div class="row  pt-3 ">
-            <p class="col-md-9 text-end">運費NT$</p>
-            <p class="col-md-2 text-center">100</p>
-            <p class="col-md-1 text-center">元</p>
-        </div>
-        <div class="row  pt-3 bg-warning">
-            <p class="col-md-9 text-end">本訂單需付款金額NT$</p>
-            <p class="col-md-2 text-center">2080</p>
-            <p class="col-md-1 text-center">元</p>
-        </div>
-        <div class="btnStep d-grid gap-2 d-md-flex justify-content-md-end my-5">
-            <a class="btn btn-secondary text-white" href="#" role="button">上一步</a>
-            <a class="btn btn-primary" href="shipping.html" role="button">下一步</a>
-        </div> -->
-    </div>
+    <div class="countingPrice container mx-auto"></div>
     </main>
 
 
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
     <script src="config.js"></script>
-    <script src="./js/shoppingCart.js"></script>
+    <script src="./js/cart.js?v=20261215"></script>
+    <script src="./js/shoppingCart.js?v=20261215"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-p34f1UUtsS3wqzfto5wAAmdvj+osOnFyQFpp4Ua3gs/ZVWx6oOypYoCJhGGScy+8" crossorigin="anonymous"></script>
     <script src="./js/stickyNav.js?v=20261215"></script>
 </body>

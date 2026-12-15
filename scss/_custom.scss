@@ -588,3 +588,165 @@ header.bg-light > .container.navFixed {
     min-height: 160px;
     object-fit: cover;
 }
+
+// ===== Cart badge on the header icon =====
+a[href="shoppingCart.html"] { position: relative; }
+.cartBadge {
+    position: absolute;
+    top: 2px;
+    right: 0;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background-color: $red;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 18px;
+    text-align: center;
+    letter-spacing: 0;
+    pointer-events: none;
+
+    &[hidden] { display: none; }
+}
+
+// ===== Toast after "add to cart" =====
+.cartToast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 1080;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    max-width: calc(100% - 32px);
+    padding: 14px 20px;
+    border-radius: $border-radius-lg;
+    background-color: $brown-dark;
+    color: #fff;
+    box-shadow: 0 10px 30px rgba($ink, 0.25);
+    transform: translate(-50%, 150%);
+    opacity: 0;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+
+    &.is-show { transform: translate(-50%, 0); opacity: 1; }
+
+    a {
+        color: #fff;
+        font-weight: 700;
+        white-space: nowrap;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .cartToast { transition: none; }
+}
+
+// ===== Product detail =====
+.productDetail {
+    &-img {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        border-radius: $border-radius-lg;
+        background-color: #fff;
+    }
+    &-name { font-size: clamp(1.75rem, 4vw, 2.5rem); color: $brown-dark; }
+    &-price {
+        font-family: $headings-font-family;
+        font-weight: 700;
+        font-size: 1.75rem;
+        color: $red;
+        margin: 0.5rem 0 0;
+    }
+    &-oriPrice { font-size: 1.125rem; color: $taupe; margin-left: 0.75rem; font-weight: 400; }
+    &-summary { white-space: pre-line; line-height: 1.8; color: $taupe; }
+    &-buy .form-select { max-width: 160px; }
+}
+
+.nutritionTable {
+    background-color: #fff;
+    border: 1px solid rgba($ink, 0.15);
+    caption { color: $brown-dark; padding: 0 0 0.75rem; }
+    th, td { padding: 0.5rem 0.75rem; }
+}
+
+// ===== Cart page =====
+.cartTable {
+    background-color: #fff;
+    border-radius: $border-radius-lg;
+    overflow: hidden;
+
+    thead th { font-size: 0.875rem; color: $taupe; font-weight: 500; }
+}
+.cartItem {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    img {
+        width: 72px;
+        height: 72px;
+        object-fit: cover;
+        border-radius: $border-radius;
+        flex: none;
+    }
+    a { color: $brown-dark; font-weight: 700; }
+}
+.qtyStepper {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    .btn {
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        line-height: 1;
+        letter-spacing: 0;
+    }
+    span { min-width: 2ch; text-align: center; font-weight: 700; }
+}
+.cartSummary {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: baseline;
+    gap: 0.5rem 2rem;
+    padding: 1.25rem 1.5rem;
+    background-color: #fff;
+    border-radius: $border-radius-lg;
+
+    p { margin: 0; }
+    &-total strong { font-size: 1.5rem; color: $red; }
+}
+.cartEmpty {
+    text-align: center;
+    padding: 4rem 1rem;
+    background-color: #fff;
+    border-radius: $border-radius-lg;
+    p { color: $taupe; margin-bottom: 1.5rem; }
+}
+
+// Cart table as stacked cards on small screens
+@include media-breakpoint-down(md) {
+    .cartTable {
+        thead { display: none; }
+        tr { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem 1rem; padding: 1rem; border-bottom: 1px solid rgba($ink, 0.1); }
+        td { border: 0; padding: 0; text-align: left !important; }
+        td:first-child { grid-column: 1 / -1; }
+        td[data-label]::before { content: attr(data-label) "　"; color: $taupe; font-size: 0.875rem; }
+    }
+}
+
+// Muted text that still passes 4.5:1 on the cream background
+.text-muted { color: $taupe !important; }
+
+// Checkout progress: steps not reached yet use dark text on a light fill
+.progress .progress-bar.bg-secondary {
+    background-color: darken($cream, 8%) !important;
+    color: $taupe;
+}
+.progress .progress-bar-success { background-color: $red; }

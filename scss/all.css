@@ -11663,3 +11663,221 @@ header.bg-light > .container.navFixed .navbar-collapse.collapsing {
   min-height: 160px;
   object-fit: cover;
 }
+
+a[href="shoppingCart.html"] {
+  position: relative;
+}
+
+.cartBadge {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background-color: #754514;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  letter-spacing: 0;
+  pointer-events: none;
+}
+.cartBadge[hidden] {
+  display: none;
+}
+
+.cartToast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 1080;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: calc(100% - 32px);
+  padding: 14px 20px;
+  border-radius: 8px;
+  background-color: #4a2c0d;
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(13, 12, 11, 0.25);
+  transform: translate(-50%, 150%);
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.cartToast.is-show {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+.cartToast a {
+  color: #fff;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cartToast {
+    transition: none;
+  }
+}
+.productDetail-img {
+  width: 100%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  border-radius: 8px;
+  background-color: #fff;
+}
+.productDetail-name {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  color: #4a2c0d;
+}
+.productDetail-price {
+  font-family: "Bodoni Moda", "Noto Serif TC", serif;
+  font-weight: 700;
+  font-size: 1.75rem;
+  color: #754514;
+  margin: 0.5rem 0 0;
+}
+.productDetail-oriPrice {
+  font-size: 1.125rem;
+  color: #6b645b;
+  margin-left: 0.75rem;
+  font-weight: 400;
+}
+.productDetail-summary {
+  white-space: pre-line;
+  line-height: 1.8;
+  color: #6b645b;
+}
+.productDetail-buy .form-select {
+  max-width: 160px;
+}
+
+.nutritionTable {
+  background-color: #fff;
+  border: 1px solid rgba(13, 12, 11, 0.15);
+}
+.nutritionTable caption {
+  color: #4a2c0d;
+  padding: 0 0 0.75rem;
+}
+.nutritionTable th, .nutritionTable td {
+  padding: 0.5rem 0.75rem;
+}
+
+.cartTable {
+  background-color: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.cartTable thead th {
+  font-size: 0.875rem;
+  color: #6b645b;
+  font-weight: 500;
+}
+
+.cartItem {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.cartItem img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex: none;
+}
+.cartItem a {
+  color: #4a2c0d;
+  font-weight: 700;
+}
+
+.qtyStepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.qtyStepper .btn {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  line-height: 1;
+  letter-spacing: 0;
+}
+.qtyStepper span {
+  min-width: 2ch;
+  text-align: center;
+  font-weight: 700;
+}
+
+.cartSummary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 0.5rem 2rem;
+  padding: 1.25rem 1.5rem;
+  background-color: #fff;
+  border-radius: 8px;
+}
+.cartSummary p {
+  margin: 0;
+}
+.cartSummary-total strong {
+  font-size: 1.5rem;
+  color: #754514;
+}
+
+.cartEmpty {
+  text-align: center;
+  padding: 4rem 1rem;
+  background-color: #fff;
+  border-radius: 8px;
+}
+.cartEmpty p {
+  color: #6b645b;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 767.98px) {
+  .cartTable thead {
+    display: none;
+  }
+  .cartTable tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem 1rem;
+    padding: 1rem;
+    border-bottom: 1px solid rgba(13, 12, 11, 0.1);
+  }
+  .cartTable td {
+    border: 0;
+    padding: 0;
+    text-align: left !important;
+  }
+  .cartTable td:first-child {
+    grid-column: 1/-1;
+  }
+  .cartTable td[data-label]::before {
+    content: attr(data-label) "　";
+    color: #6b645b;
+    font-size: 0.875rem;
+  }
+}
+.text-muted {
+  color: #6b645b !important;
+}
+
+.progress .progress-bar.bg-secondary {
+  background-color: #f4e3ca !important;
+  color: #6b645b;
+}
+
+.progress .progress-bar-success {
+  background-color: #754514;
+}
