@@ -11912,12 +11912,16 @@ footer .list-group-item {
   margin-bottom: 1.5rem;
 }
 .checkoutBox legend {
-  float: none;
-  width: auto;
+  float: left;
+  width: 100%;
+  padding: 0;
   font-size: 1.25rem;
   font-weight: 700;
   color: #4a2c0d;
   margin-bottom: 1rem;
+}
+.checkoutBox legend + * {
+  clear: left;
 }
 
 .reqMark {
@@ -11936,7 +11940,7 @@ footer .list-group-item {
 .fieldHint {
   color: #6b645b;
   font-size: 0.875rem;
-  margin: -0.25rem 0 0.4rem;
+  margin: 0.4rem 0 0;
 }
 
 .fieldError {

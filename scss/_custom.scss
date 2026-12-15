@@ -776,19 +776,22 @@ $error: #a8211a; // 6:1 on cream, 6.6:1 on white
     margin-bottom: 1.5rem;
 
     legend {
-        float: none;
-        width: auto;
+        float: left;
+        width: 100%;
+        padding: 0;
         font-size: 1.25rem;
         font-weight: 700;
         color: $brown-dark;
         margin-bottom: 1rem;
+
+        + * { clear: left; }
     }
 }
 
 .reqMark { color: $error; margin-left: 0.15em; font-weight: 700; }
 .optMark { color: $taupe; font-weight: 400; font-size: 0.875rem; margin-left: 0.25em; }
 
-.fieldHint { color: $taupe; font-size: 0.875rem; margin: -0.25rem 0 0.4rem; }
+.fieldHint { color: $taupe; font-size: 0.875rem; margin: 0.4rem 0 0; }
 
 .fieldError {
     display: flex;
