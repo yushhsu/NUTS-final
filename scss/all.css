@@ -11650,3 +11650,9 @@ header.bg-light > .container.navFixed .navbar-collapse.collapsing {
   line-height: 1.75;
   margin: 0;
 }
+
+.carousel--short .carousel-item img {
+  height: 23vw;
+  min-height: 160px;
+  object-fit: cover;
+}

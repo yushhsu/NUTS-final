@@ -573,3 +573,10 @@ header.bg-light > .container.navFixed {
     line-height: 1.75;
     margin: 0;
 }
+
+// Shorter banner (half height), used on the recipes page
+.carousel--short .carousel-item img {
+    height: 23vw;              // half of the full banner's 2.17:1 ratio
+    min-height: 160px;
+    object-fit: cover;
+}
