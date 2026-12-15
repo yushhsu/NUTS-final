@@ -311,3 +311,265 @@ footer.bg-primary {
         display: inline-flex !important;
     }
 }
+
+
+// ===== Header icons: equal boxes so icons sit in the centre =====
+.btn.icon-link,
+.icon-link {
+    padding: 0 !important;
+}
+.navbar form + .icon-link,
+.icon-link + .icon-link {
+    margin-left: 4px;
+}
+
+// ===== Sticky nav after the banner =====
+header.bg-light > .container.navFixed {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1030;
+    background-color: $cream;
+    box-shadow: 0 0 0 100vmax $cream, 0 8px 16px -12px rgba($ink, 0.35);
+    clip-path: inset(0 -100vmax -24px);
+    animation: navDrop 0.25s ease-out;
+
+    .navbar-collapse.show,
+    .navbar-collapse.collapsing {
+        max-height: calc(100vh - 80px);
+        overflow-y: auto;
+    }
+}
+
+@keyframes navDrop {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    header.bg-light > .container.navFixed { animation: none; }
+}
+
+// ===== List cards: recipes and monthly plan =====
+.listCard {
+    border: 1px solid rgba($ink, 0.1);
+    border-radius: $border-radius-lg;
+    overflow: hidden;
+    background-color: #fff;
+
+    &-img {
+        width: 100%;
+        height: 100%;
+        min-height: 220px;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+    }
+
+    &-body {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        padding: 1.75rem 2rem;
+
+        @include media-breakpoint-down(md) {
+            padding: 1.25rem 1.25rem 1.5rem;
+        }
+    }
+
+    &-title {
+        font-size: 1.5rem;
+        line-height: 1.35;
+        color: $brown-dark;
+        margin: 0;
+    }
+
+    &-text {
+        color: $taupe;
+        line-height: 1.8;
+        margin: 0;
+    }
+
+    &-btn {
+        margin-top: auto;
+        align-self: flex-end;
+
+        @include media-breakpoint-down(md) {
+            align-self: stretch;
+            margin-top: 0.5rem;
+        }
+    }
+}
+
+// ===== Recipe detail =====
+.recipeDetail {
+    &-head { margin-bottom: 2rem; }
+
+    &-title {
+        font-size: clamp(1.75rem, 4vw, 2.5rem);
+        color: $brown-dark;
+        margin-bottom: 0.75rem;
+    }
+
+    &-summary {
+        color: $taupe;
+        font-size: 1.125rem;
+        line-height: 1.8;
+        max-width: 40em;
+    }
+
+    &-img {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        border-radius: $border-radius-lg;
+    }
+
+    &-box {
+        background-color: #fff;
+        border: 1px solid rgba($ink, 0.1);
+        border-radius: $border-radius-lg;
+        padding: 1.5rem;
+
+        h2 { color: $brown-dark; margin-bottom: 1rem; }
+    }
+
+    &-ingredients {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+
+        li {
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed rgba($ink, 0.15);
+            line-height: 1.6;
+
+            &:last-child { border-bottom: 0; }
+        }
+    }
+
+    &-steps {
+        margin: 3rem 0 2rem;
+        max-width: 44em;
+
+        h2 { color: $brown-dark; margin-bottom: 1.25rem; }
+
+        ol {
+            counter-reset: step;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        li {
+            counter-increment: step;
+            position: relative;
+            padding: 0 0 1.5rem 3.5rem;
+            line-height: 1.8;
+
+            &::before {
+                content: counter(step);
+                position: absolute;
+                left: 0;
+                top: -0.1rem;
+                width: 2.25rem;
+                height: 2.25rem;
+                border-radius: 50%;
+                background-color: $red;
+                color: #fff;
+                font-weight: 700;
+                display: grid;
+                place-items: center;
+            }
+        }
+    }
+
+    &-done {
+        font-weight: 700;
+        color: $red;
+        padding-left: 3.5rem;
+    }
+}
+
+// ===== Shopping flow =====
+.flowPage {
+    &-title { color: $brown-dark; font-size: clamp(1.75rem, 4vw, 2.5rem); }
+    &-intro { color: $taupe; margin-bottom: 2rem; }
+    &-note { color: $taupe; font-size: 0.875rem; margin-top: 2rem; }
+}
+
+.flowCard {
+    height: 100%;
+    background-color: #fff;
+    border: 1px solid rgba($ink, 0.1);
+    border-radius: $border-radius-lg;
+    padding: 2rem;
+
+    @include media-breakpoint-down(md) { padding: 1.5rem 1.25rem; }
+
+    &-tag {
+        display: inline-block;
+        font-size: 0.8125rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        color: $red;
+        border: 1px solid currentColor;
+        border-radius: 999px;
+        padding: 0.25rem 0.75rem;
+        margin-bottom: 0.75rem;
+    }
+
+    &-title { color: $brown-dark; font-size: 1.75rem; }
+    &-desc { color: $taupe; margin-bottom: 1.75rem; line-height: 1.8; }
+}
+
+.flow {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.flow-step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 1rem;
+    padding-bottom: 1.5rem;
+
+    // connector line between the icons
+    &:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        left: 1.5rem;
+        top: 3.25rem;
+        bottom: 0.25rem;
+        width: 2px;
+        background-color: rgba($red, 0.25);
+        transform: translateX(-1px);
+    }
+
+    &:last-child { padding-bottom: 0; }
+}
+
+.flow-icon.material-icons {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background-color: $cream;
+    color: $red;
+    display: grid;
+    place-items: center;
+    font-size: 1.5rem;
+}
+
+.flow-title {
+    font-size: 1.125rem;
+    color: $brown-dark;
+    margin: 0.65rem 0 0.25rem;
+}
+
+.flow-text {
+    color: $taupe;
+    line-height: 1.75;
+    margin: 0;
+}

@@ -1,60 +1,67 @@
-// 菜單頁--------------------------------------------------------------------------------------------菜單頁---
+// 食譜內頁 --------------------------------------------------------------------
 const recipeItem = document.querySelector(".recipeItem");
+
+// 課程主機上的食譜照片已失效，改用 repo 裡的照片
+const localRecipeImg = {
+  1009: "./image/recipes/recipe-1009.jpg",
+  1010: "./image/recipes/recipe-1010.jpg",
+  1011: "./image/recipes/recipe-1011.jpg",
+};
+const recipeFallback = "./image/recipes/recipe-1011.jpg";
+
+// API 的材料是用換行分隔的一段文字，拆成清單
+function toList(text) {
+  return (text || "")
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .map((line) => `<li>${line}</li>`)
+    .join("");
+}
+
 function combineRecipeItem(item) {
+  const img = localRecipeImg[item.Id] || `${url}/${item.recipeCover}`;
+  const steps = [item.recipeStep01, item.recipeStep02, item.recipeStep03].filter(Boolean);
+  document.title = `${item.recipeTitle} - 美味堅果`;
   return `
-                <div class="row my-md-5 center">
-                    <div class="col-md-8 ">
-                        <img src="${url}/${item.recipeCover}" class="w-50 h-auto" alt="">
-                    </div>
-                    <div class="col-md-4 ">
-                        <dl class="row mb-0 border border-dark p-4 m-1"> 
-                            <dt class="col ">
-                            <h5>所需材料</h5>
-                            <p>${item.recipeIngredient}</p>
-                            </dt>
-                            
-                        </dl>
-                    </div> 
-                </div>
-                <div class="row my-md-5 center">
-    
-                    <div class="process col-md-8">
-                        <h3 class="pb-3">步驟：</h3>
-                        <h4>第一步</h4>
-                        <P>${item.recipeStep01}</P>
-                        <h4>第二步</h4>
-                        <P>${item.recipeStep02}</P>
-                        <h4>第三步</h4>
-                        <P>${item.recipeStep03}</P>
-                        <h4>完成 !</h4>
-                    </div>
-                    
-                
-                    <div class="col-md-4 col-md-ms-2  ">
-                        
-    
-                        <div class="recipesTitle">
-                            <div class="recipesName pb-3 ">
-                            <h2>${item.recipeTitle}</h2>
-                            </div>
-                            <p>${item.recipeSummary}</p>
-                        </div>
-                    </div>
-                </div>
-            `;
+    <article class="recipeDetail">
+        <header class="recipeDetail-head">
+            <h1 class="recipeDetail-title">${item.recipeTitle}</h1>
+            <p class="recipeDetail-summary">${item.recipeSummary}</p>
+        </header>
+
+        <div class="row g-4 align-items-start">
+            <div class="col-md-7">
+                <img src="${img}" class="recipeDetail-img" alt="" onerror="this.onerror=null;this.src='${recipeFallback}'">
+            </div>
+            <div class="col-md-5">
+                <section class="recipeDetail-box" aria-labelledby="ingredients-title">
+                    <h2 id="ingredients-title" class="h5">所需材料</h2>
+                    <ul class="recipeDetail-ingredients">${toList(item.recipeIngredient)}</ul>
+                </section>
+            </div>
+        </div>
+
+        <section class="recipeDetail-steps" aria-labelledby="steps-title">
+            <h2 id="steps-title" class="h4">步驟</h2>
+            <ol>
+                ${steps.map((s) => `<li>${s}</li>`).join("")}
+            </ol>
+            <p class="recipeDetail-done">完成！</p>
+        </section>
+
+        <a href="recipes.html" class="btn btn-outline-primary">← 回到食譜列表</a>
+    </article>`;
 }
 
 function getRecipeDetailData() {
   axios
     .get(`https://tastynuts.rocket-coding.com/api/recipes/${eachProductId}`)
     .then(function (res) {
-      let data = [];
-      data.push(res.data);
-      // console.log(data);
-
-      data.forEach(function (item) {
-        recipeItem.innerHTML = combineRecipeItem(item);
-      });
+      recipeItem.innerHTML = combineRecipeItem(res.data);
+    })
+    .catch(function () {
+      recipeItem.innerHTML = `<p class="text-muted">食譜暫時無法載入，請稍後再試。</p>`;
     });
 }
 getRecipeDetailData();
