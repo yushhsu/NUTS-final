@@ -1,223 +1,232 @@
-const profileSt = document.querySelector(".profileSt");
-const profileSecond = document.querySelector(".profileSecond");
-const newSecondInfo = document.querySelectorAll("[data-sent]");
-const toComfirm = document.querySelector(".toComfirm");
+// 付款與運送方式（結帳第 2 步）-------------------------------------------------
+// 必填欄位驗證符合 WCAG：
+// - 欄位標籤標示必填（* 加上螢幕報讀器才讀得到的「必填」）
+// - 錯誤訊息用文字說明怎麼修正，不只靠顏色，並以 aria-describedby 連到欄位
+// - 送出時在表單上方列出所有錯誤，焦點移到錯誤摘要，點連結可跳到該欄位
+const form = document.getElementById("checkoutForm");
+const summary = document.getElementById("errorSummary");
+const orderSummary = document.querySelector(".orderSummary");
+const sameAsBuyer = document.getElementById("sameAsBuyer");
+const addressGroup = document.querySelector(".addressGroup");
+const storeGroup = document.querySelector(".storeGroup");
 
-console.log(newSecondInfo);
+const FREE_SHIPPING = 2000;
+const SHIPPING_FEE = 160;
 
-// function getMemberData() {
-axios({
-  method: "get",
-  url: "https://tastynuts.rocket-coding.com/api/membership",
-  headers: {
-    Authorization: `Bearer ${token}`,
+const labels = {
+  payment: "付款方式",
+  buyerName: "訂購人姓名",
+  buyerMobile: "訂購人手機",
+  buyerEmail: "訂購人 Email",
+  receiverName: "收件人姓名",
+  receiverMobile: "收件人手機",
+  receiverAddress: "收件地址",
+  receiverZip: "郵遞區號",
+  pickupStore: "取貨門市",
+};
+
+const val = (id) => (document.getElementById(id)?.value || "").trim();
+const payment = () => form.querySelector('input[name="payment"]:checked')?.value || "";
+
+// 每個欄位的檢查規則：回傳錯誤訊息，沒問題就回傳空字串
+const rules = {
+  payment: () => (payment() ? "" : "請選擇付款方式。"),
+  buyerName: () => (val("buyerName") ? "" : "請輸入訂購人姓名。"),
+  buyerMobile: () => mobileError(val("buyerMobile"), "訂購人"),
+  buyerEmail: () => {
+    const v = val("buyerEmail");
+    if (!v) return "請輸入 Email。";
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? "" : "Email 格式不正確，請確認是否有 @ 和網域，例如 name@example.com。";
   },
-}).then(function (res) {
-  console.log(res);
-  data = res.data.showmember;
-  console.log(data);
-  console.log(token);
-  profileSt.innerHTML = `<form class="row g-3 " >
+  receiverName: () => (val("receiverName") ? "" : "請輸入收件人姓名。"),
+  receiverMobile: () => mobileError(val("receiverMobile"), "收件人"),
+  receiverAddress: () => (needsAddress() && !val("receiverAddress") ? "請輸入收件地址。" : ""),
+  receiverZip: () => {
+    if (!needsAddress()) return "";
+    const v = val("receiverZip");
+    if (!v) return "請輸入郵遞區號。";
+    return /^\d{3}(\d{2,3})?$/.test(v) ? "" : "郵遞區號請輸入 3、5 或 6 碼數字。";
+  },
+  pickupStore: () => (payment() === "pickup" && !val("pickupStore") ? "請輸入取貨門市，例如 7-ELEVEN 鑫高雄門市。" : ""),
+};
 
-        <div class="col-md-12">
-            <label for="memberName" class="form-label">姓名</label>
-            <input type="text" class="memberName form-control" data-order="memberName" id="memberName" value="${data.memberName}">
-        </div>
+function mobileError(v, who) {
+  if (!v) return `請輸入${who}手機。`;
+  return /^09\d{8}$/.test(v) ? "" : "手機號碼請輸入 09 開頭的 10 碼數字，例如 0912345678。";
+}
 
-        <div class="col-md-6">
-            <label for="mobile" class="form-label">手機</label>
-            <input type="tel" class="memberMobile form-control" data-order="memberMobile" id="mobile" value="${data.memberMobile}">
-        </div>
-        <div class="col-md-6">
-            <label for="tel" class="form-label">市話</label>
-            <input type="tel" class="memberHomePhone form-control" data-order="memberHomePhone" id="tel" placeholder="非必填" value="${data.memberHomePhone}">
-        </div>
+function needsAddress() {
+  return payment() !== "pickup";
+}
 
-        <div class="mb-3">
-            <label for="email" class="form-label">Email</label>
-            <input type="email" class="memberMail form-control" data-order="memberMail" id="email" aria-describedby="emailHelp" placeholder="test@example.com" value="${data.memberMail}">
-        </div>
-
-        <div class="col-md-9">
-            <label for="inputAddress" class="form-label">地址</label>
-            <input type="text" class="memberAddress form-control" data-order="memberAddress" id="inputAddress" placeholder="縣市/街道/門牌" value="${data.memberAddress}">
-        </div>
-
-        <div class="col-md-3">
-            <label for="inputZip" class="form-label">郵遞區號</label>
-            <input type="text" class="memberPostcode form-control" data-order="memberPostcode" id="inputZip" value="${data.memberPostcode}">
-        </div>
-
-        <!-- <div class="col-12">
-            <button type="submit" class="btn btn-primary">Sign in</button>
-        </div> -->
-    </form> `;
-
-  let sameInfo = profileSt.innerHTML;
-
-  let obj = {};
-  let newdata = [
-    // {
-    //   memberId: res.data.showmember.Id,
-    //   memberName: res.data.showmember.memberName,
-    //   memberBirth: res.data.showmember.memberBirth,
-    //   memberHomePhone: res.data.showmember.memberHomePhone,
-    //   memberMobilePhone: res.data.showmember.memberMobilePhone,
-    //   memberMail: res.data.showmember.memberMail,
-    //   memberAddress: res.data.showmember.memberAddress,
-    // },
-  ];
-  // console.log(newdata);
-
-  // const status = document.getElementById("gridCheck").checked;
-  // console.log(status);
-  // if (status == "ture") {
-  // newSecondInfo.innerHTML = sameInfo;
-  // }
-  // console.log(status.checked);
-  const status = document.querySelector("#gridCheck");
-  let checkBox = document.querySelector(".checkBox");
-  checkBox.addEventListener("click", function () {
-    console.log(status.checked);
-    // console.log((newSecondInfo.innerHTML = data));
-    if (status.checked) {
-      profileSecond.innerHTML = `<form class="row g-3 " >
-      <div class="col-12">
-                <div class="form-check">
-                    <input class="checkBox form-check-input" type="checkbox" id="gridCheck">
-                    <label class="form-check-label" for="gridCheck">
-                        同上
-                    </label>
-                </div> 
-            </div>
-
-      <div class="col-md-12">
-          <label for="memberName" class="form-label">姓名</label>
-          <input type="text" class="memberName form-control" data-sent="memberName" id="memberName" value="${data.memberName}">
-      </div>
-
-      <div class="col-md-6">
-          <label for="mobile" class="form-label">手機</label>
-          <input type="tel" class="memberMobile form-control" data-sent="memberMobile" id="mobile" value="${data.memberMobile}">
-      </div>
-      <div class="col-md-6">
-          <label for="tel" class="form-label">市話</label>
-          <input type="tel" class="memberHomePhone form-control" data-sent="memberHomePhone" id="tel" placeholder="非必填" value="${data.memberHomePhone}">
-      </div>
-
-      <div class="mb-3">
-          <label for="email" class="form-label">Email</label>
-          <input type="email" class="memberMail form-control" data-sent="memberMail" id="email" aria-describedby="emailHelp" placeholder="test@example.com" value="${data.memberMail}">
-      </div>
-
-      <div class="col-md-9">
-          <label for="inputAddress" class="form-label">地址</label>
-          <input type="text" class="memberAddress form-control" data-sent="memberAddress" id="inputAddress" placeholder="縣市/街道/門牌" value="${data.memberAddress}">
-      </div>
-
-      <div class="col-md-3">
-          <label for="inputZip" class="form-label">郵遞區號</label>
-          <input type="text" class="memberPostcode form-control" data-sent="memberPostcode" id="inputZip" value="${data.memberPostcode}">
-      </div>
-
-      <!-- <div class="col-12">
-          <button type="submit" class="btn btn-primary">Sign in</button>
-      </div> -->
-  </form> `;
-      console.log(data);
-      localStorage.setItem("shippingInfo", JSON.stringify(data));
-    } else {
-      const newSecondInfo2 = document.querySelectorAll("[data-sent]");
-      newSecondInfo2.forEach(function (item) {
-        console.log(item);
-        item.value = "";
-      });
-    }
+// 顯示或清除單一欄位的錯誤
+function setError(name, message) {
+  const box = form.querySelector(`[data-field="${name}"]`);
+  if (!box) return;
+  const error = document.getElementById(`${name}-error`);
+  const inputs = box.querySelectorAll("input");
+  const hintId = document.getElementById(`${name}-hint`) ? `${name}-hint` : "";
+  error.hidden = !message;
+  error.innerHTML = message ? `<span class="material-icons" aria-hidden="true">error</span>${message}` : "";
+  inputs.forEach((input) => {
+    if (message) input.setAttribute("aria-invalid", "true");
+    else input.removeAttribute("aria-invalid");
+    input.setAttribute("aria-describedby", [hintId, message ? `${name}-error` : ""].filter(Boolean).join(" "));
+    if (!input.getAttribute("aria-describedby")) input.removeAttribute("aria-describedby");
   });
+  box.classList.toggle("has-error", Boolean(message));
+}
 
-  toComfirm.addEventListener("click", function (e) {
-    e.preventDefault();
-    console.log(newSecondInfo);
-    //   console.log(newData);
-    const newSecondInfo2 = document.querySelectorAll("[data-sent]");
-    newSecondInfo2.forEach(function (item) {
-      obj[item.dataset.sent] = item.value;
-      // console.log(obj);
-    });
-    newdata.push(obj);
-    console.log(newdata);
-    window.location.href = "comfirm.html";
-    localStorage.setItem("shippingInfo", JSON.stringify(obj));
-  });
+function validateField(name) {
+  const message = rules[name] ? rules[name]() : "";
+  setError(name, message);
+  return message;
+}
+
+function validateAll() {
+  return Object.keys(rules)
+    .map((name) => ({ name, message: validateField(name) }))
+    .filter((r) => r.message);
+}
+
+function showSummary(errors) {
+  if (!errors.length) {
+    summary.hidden = true;
+    return;
+  }
+  summary.querySelector("ul").innerHTML = errors
+    .map((e) => `<li><a href="#${firstInputId(e.name)}">${labels[e.name]}：${e.message}</a></li>`)
+    .join("");
+  summary.hidden = false;
+  summary.focus();
+}
+
+function firstInputId(name) {
+  const box = form.querySelector(`[data-field="${name}"]`);
+  return box.querySelector("input").id;
+}
+
+// 錯誤摘要的連結：跳到欄位並把焦點放進去
+summary.addEventListener("click", function (e) {
+  const link = e.target.closest("a");
+  if (!link) return;
+  e.preventDefault();
+  const input = document.getElementById(link.getAttribute("href").slice(1));
+  input.focus();
+  input.scrollIntoView({ block: "center" });
 });
 
-function countingProduct() {
-  myData.forEach(function (item) {
-    console.log(item);
-    dataStr += `
-        <div class="comfirmData row bg-light mx-auto py-1 ">
-            <p class="text-center col-md-5">${item.productName}</p>
-            <p class="col-md-3 text-center align-self-center">${
-              item.productSpePrice
-            }</p>
-            <p class="col-md-1 text-center align-self-center" >${
-              item.productQuantity
-            }</p>
-            <p class="col-md-3 text-center align-self-center">${
-              item.productSpePrice * item.productQuantity
-            }</p>
-        </div>`;
-    console.log(item.productSpePrice);
+// 第一次送出之後，離開欄位時即時重新檢查
+let submitted = false;
+form.addEventListener("focusout", function (e) {
+  if (!submitted) return;
+  const box = e.target.closest("[data-field]");
+  if (box) validateField(box.dataset.field);
+});
 
-    let totalPrice = 0;
-    let totalNum = 0;
-
-    cartData.forEach(function (item) {
-      //log 看是不是數字型別
-      console.log(typeof item.productQuantity);
-      //然後轉型
-      let iproductQuantity = parseInt(item.productQuantity);
-      let iproductSpePrice = parseInt(item.productSpePrice);
-      let price = iproductQuantity * iproductSpePrice;
-      let Num = parseInt(item.productQuantity);
-      console.log(typeof price);
-      totalPrice += price;
-      totalNum += Num;
-      console.log(price);
-
-      let shippingFee = 0;
-      if (totalPrice > 2000) {
-        return;
-      } else {
-        shippingFee += 160;
-      }
-      console.log(shippingFee);
-
-      countingPrice.innerHTML = `<div class="countingPrice">
-        <div class="row  pt-3 ">
-            <p class="col-md-9 text-end">共</p>
-            <p class="col-md-2 text-center">${totalNum}</p>
-            <p class="col-md-1 text-center">項</p>
-            </div>
-            <div class="row  pt-3 bg-warning">
-            <p class="col-md-9 text-end">訂單金額小記NT$</p>
-            <p class="col-md-2 text-center">${totalPrice}</p>
-            <p class="col-md-1 text-center">元</p>
-            </div>
-            
-         <div class="row border-top pt-3 ">
-             <p class="col-md-9 text-end">運費NT$</p>
-             <p class="col-md-2 text-center">${shippingFee}</p>
-             <p class="col-md-1 text-center">元</p>
-         </div>
-         <div class="row  pt-3 bg-warning">
-             <p class="col-md-9 text-end">本訂單需付款金額NT$</p>
-             <p class="col-md-2 text-center">${totalPrice + shippingFee}</p>
-             <p class="col-md-1 text-center">元</p>
-         </div>
-
-         </div>`;
-    });
-  });
+// 超商取貨付款：改填取貨門市，不需要地址
+function syncPaymentFields() {
+  const pickup = payment() === "pickup";
+  storeGroup.hidden = !pickup;
+  addressGroup.hidden = pickup;
+  document.getElementById("pickupStore").required = pickup;
+  document.getElementById("receiverAddress").required = !pickup;
+  document.getElementById("receiverZip").required = !pickup;
+  if (submitted) ["receiverAddress", "receiverZip", "pickupStore", "payment"].forEach(validateField);
+  renderOrderSummary();
 }
-countingProduct();
+form.addEventListener("change", function (e) {
+  if (e.target.name === "payment") syncPaymentFields();
+});
+
+// 收件人同訂購人
+function copyBuyer() {
+  if (!sameAsBuyer.checked) return;
+  document.getElementById("receiverName").value = val("buyerName");
+  document.getElementById("receiverMobile").value = val("buyerMobile");
+}
+sameAsBuyer.addEventListener("change", function () {
+  copyBuyer();
+  if (submitted) ["receiverName", "receiverMobile"].forEach(validateField);
+});
+["buyerName", "buyerMobile"].forEach((id) => document.getElementById(id).addEventListener("input", copyBuyer));
+
+// 訂單金額
+function renderOrderSummary() {
+  const subtotal = Cart.total();
+  const fee = subtotal >= FREE_SHIPPING || subtotal === 0 ? 0 : SHIPPING_FEE;
+  const gap = FREE_SHIPPING - subtotal;
+  orderSummary.innerHTML = `
+    <dl class="orderSummary-list">
+        <div><dt>商品件數</dt><dd>${Cart.count()} 件</dd></div>
+        <div><dt>商品小計</dt><dd>NT$ ${subtotal.toLocaleString("zh-TW")}</dd></div>
+        <div><dt>運費</dt><dd>${fee ? `NT$ ${fee}` : "免運費"}</dd></div>
+        <div class="orderSummary-total"><dt>應付金額</dt><dd>NT$ ${(subtotal + fee).toLocaleString("zh-TW")}</dd></div>
+    </dl>
+    ${fee && gap > 0 ? `<p class="orderSummary-hint">再買 NT$ ${gap.toLocaleString("zh-TW")} 即可免運。</p>` : ""}`;
+  return fee;
+}
+
+// 送出：全部通過才存資料並前往確認頁
+form.addEventListener("submit", function (e) {
+  e.preventDefault();
+  submitted = true;
+  copyBuyer();
+  const errors = validateAll();
+  showSummary(errors);
+  if (errors.length) return;
+
+  const pay = payment();
+  const fee = renderOrderSummary();
+  const methods = {
+    online: { payment: "線上付款（信用卡／轉帳）", delivery: "宅配" },
+    pickup: { payment: "超商取貨付款", delivery: "超商取貨" },
+    cod: { payment: "宅配貨到付款", delivery: "宅配" },
+  };
+  const info = {
+    // 確認頁沿用的欄位名稱
+    memberName: val("receiverName"),
+    memberMoblie: val("receiverMobile"),
+    memberMail: val("buyerEmail"),
+    memberAddress: pay === "pickup" ? val("pickupStore") : `${val("receiverZip")} ${val("receiverAddress")}`,
+    paymentLabel: methods[pay].payment,
+    deliveryLabel: methods[pay].delivery,
+    shippingFee: fee,
+    buyer: { name: val("buyerName"), mobile: val("buyerMobile"), tel: val("buyerTel"), email: val("buyerEmail") },
+    note: val("orderNote"),
+  };
+  try {
+    localStorage.setItem("shippingInfo", JSON.stringify(info));
+  } catch (err) {
+    /* 存不進去仍繼續 */
+  }
+  window.location.href = "comfirm.html";
+});
+
+// 已登入會員：帶入會員資料
+if (typeof token !== "undefined" && token) {
+  axios
+    .get("https://tastynuts.rocket-coding.com/api/membership", { headers: { Authorization: `Bearer ${token}` } })
+    .then(function (res) {
+      const m = res.data.showmember || {};
+      const fill = (id, v) => {
+        const el = document.getElementById(id);
+        if (el && !el.value && v) el.value = v;
+      };
+      fill("buyerName", m.memberName);
+      fill("buyerMobile", m.memberMobile || m.memberMobilePhone);
+      fill("buyerTel", m.memberHomePhone);
+      fill("buyerEmail", m.memberMail);
+      fill("receiverAddress", m.memberAddress);
+      fill("receiverZip", m.memberPostcode);
+      copyBuyer();
+    })
+    .catch(function () {});
+}
+
+// 購物車是空的就先回購物車
+if (!Cart.count()) {
+  orderSummary.innerHTML = `<p class="orderSummary-hint">購物車是空的，<a href="menu.html">先去挑選商品</a>。</p>`;
+} else {
+  renderOrderSummary();
+}

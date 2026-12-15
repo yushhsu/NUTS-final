@@ -82,7 +82,7 @@
   // 導覽列購物車 icon 右上角的數量
   function updateBadges(items) {
     const count = (items || read()).reduce((sum, i) => sum + i.qty, 0);
-    document.querySelectorAll('a[href="shoppingCart.html"]').forEach(function (link) {
+    document.querySelectorAll('a.icon-link[href="shoppingCart.html"]').forEach(function (link) {
       let badge = link.querySelector(".cartBadge");
       if (!badge) {
         badge = document.createElement("span");

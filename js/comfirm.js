@@ -2,7 +2,8 @@ let cartData = [];
 // const token2 = localStorage.getItem("token");
 // console.log(typeof token2);
 const shippingInfo = JSON.parse(localStorage.getItem("shippingInfo"));
-const myData = JSON.parse(localStorage.getItem("productQuantity"));
+// 購物車改存在 Cart（js/cart.js），轉成這頁原本使用的欄位名稱
+const myData = Cart.items().map((i) => ({ productName: i.name, productSpePrice: i.price, productQuantity: i.qty, orderShipping: (shippingInfo && shippingInfo.shippingFee) || 0 }));
 const comfirmData = document.querySelector(".comfirmData");
 // const buyerInfo = document.querySelector(".buyerInfo");
 const countingPrice = document.querySelector(".countingPrice");
@@ -95,7 +96,7 @@ function countingProduct() {
          </div>
          <div class="row  pt-3 bg-warning">
              <p class="col-md-9 text-end">本訂單需付款金額NT$</p>
-             <p class="col-md-2 text-center">${totalPrice}+${item.orderShipping}</p>
+             <p class="col-md-2 text-center">${totalPrice + Number(item.orderShipping)}</p>
              <p class="col-md-1 text-center">元</p>
          </div>
 
@@ -121,14 +122,14 @@ function payAndShip() {
         <p>配送方式</p>
     </div>
     <div class="col-md-9">
-        <p>宅配 - 新竹貨運 </p>
+        <p>${(shippingInfo && shippingInfo.deliveryLabel) || '宅配'}</p>
     </div> 
     
     <div class="col-md-3 text-center">
         <p>付款方式</p>
     </div>
     <div class="col-md-9">
-        <p>匯款</p>
+        <p>${(shippingInfo && shippingInfo.paymentLabel) || ''}</p>
     </div>
 
     <div class="col-md-3 text-center">

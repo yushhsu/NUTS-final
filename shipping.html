@@ -111,150 +111,127 @@
         </div>
     </div>
 
-    <div class="container my-5 mx-auto ">
-        <div class="form-check">
-            <input class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault1">
-            <label class="form-check-label" for="flexRadioDefault1">
-                線上付款(信用卡/ 轉帳)
-            </label>
-        </div>
-        <div class="form-check">
-            <input class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault1">
-            <label class="form-check-label" for="flexRadioDefault1">
-                貨到付款
-            </label>
-        </div>
-    </div>
+    <div class="container my-5 checkout">
+        <h1 class="checkout-title">付款與運送方式</h1>
+        <p class="checkout-note"><span class="reqMark" aria-hidden="true">*</span> 為必填欄位</p>
 
-    <div class="profileSt container main border py-3 rounded profileSt">
-        
-        <form class="row g-3 " >
-            
-            <div class="col-md-12">
-                <label for="memberName" class="form-label">姓名</label>
-                <input type="text" class="memberName form-control" data-order="memberName" id="memberName" value="">
-            </div>
-            
-            <div class="col-md-6">
-                <label for="mobile" class="form-label">手機</label>
-                <input type="tel" class="memberMobile form-control" data-order="memberMobile" id="mobile" value="">
-            </div>
-            <div class="col-md-6">
-                <label for="tel" class="form-label">市話</label>
-                <input type="tel" class="memberHomePhone form-control" data-order="memberHomePhone" id="tel" placeholder="非必填" value="">
-            </div>
-
-            <div class="mb-3">
-                <label for="email" class="form-label">Email</label>
-                <input type="email" class="memberMail form-control" data-order="memberMail" id="email" aria-describedby="emailHelp" placeholder="test@example.com" value="">
-            </div>
-            
-            <div class="col-md-9">
-                <label for="inputAddress" class="form-label">地址</label>
-                <input type="text" class="memberAddress form-control" data-order="memberAddress" id="inputAddress" placeholder="縣市/街道/門牌" value="">
-            </div>
-            
-            
-            <div class="col-md-3">
-                <label for="inputZip" class="form-label">郵遞區號</label>
-                <input type="text" class="memberPostcode form-control" data-order="memberPostcode" id="inputZip" value="">
-            </div>
-            
-            <!-- <div class="col-12">
-                <button type="submit" class="btn btn-primary">Sign in</button>
-            </div> -->
-        </form>    
-    </div>
-    
-    <div class="container main my-5 border py-3 rounded profileSecond">
-        
-        <form class="row g-3">
-            <div class="col-12">
-                <div class="form-check">
-                    <input class="checkBox form-check-input" type="checkbox" id="gridCheck">
-                    <label class="form-check-label" for="gridCheck">
-                        同上
-                    </label>
-                </div> 
-            </div>
-        
-            <div class="col-md-12">
-                <label for="memberName" class="form-label">姓名</label>
-                <input type="text" class=" memberName form-control" data-sent="memberName" id="memberName" value="">
-            </div>
-            <div class="col-md-6">
-                <label for="mobile" class="form-label">手機</label>
-                <input type="tel" class=" memberMobilePhone form-control" data-sent="memberMobilePhone" id="mobile" value="">
-            </div>
-            <div class="col-md-6">
-                <label for="tel" class="form-label">市話</label>
-                <input type="tel" class=" memberHomePhone form-control" data-sent="memberHomePhone" id="tel" placeholder="非必填" value="">
-            </div>
-
-            <div class="mb-3">
-                <label for="email" class="form-label">Email</label>
-                <input type="email" class=" memberMail form-control" data-sent="memberMail" id="email" aria-describedby="emailHelp" placeholder="test@example.com" value="">
-            </div>
-            
-            <div class="col-md-9">
-                <label for="inputAddress" class="form-label">地址</label>
-                <input type="text" class=" memberAddress form-control" data-sent="memberAddress" id="inputAddress" placeholder="縣市/街道/門牌" value="">
-            </div>
-            
-            
-            <div class="col-md-3">
-                <label for="inputZip" class="form-label">郵遞區號</label>
-                <input type="text" class=" memberPostcode form-control" data-sent="memberPostcode" id="inputZip" value="">
-            </div>
-            
-            
-        </form>  
-    </div> 
-            
-              
-    </div>
-
-    <div class="countingPrice cart-collaterals container my-5 ">
-
-        <div class="row border-top pt-3 ">
-            <p class="col-md-9 text-end">訂單金額小計NT$</p>
-            <p class="col-md-2 text-center">1980</p>
-            <p class="col-md-1 text-center">元</p>
-        </div>
-        <div class="row border-top pt-3 ">
-            <p class="col-md-9 text-end">運費NT$</p>
-            <p class="col-md-2 text-center">100</p>
-            <p class="col-md-1 text-center">元</p>
-        </div>
-        <div class="row border-top pt-3 ">
-            <p class="col-md-10 text-end">在湊NT$</p>
-            <p class="col-md-1 text-center">960</p>
-            <p class="col-md-1 text-center">享免運</p>
-        </div>
-        <div class="row pt-3 bg-warning">
-            <p class="text-end">共3項商品</p>
-        </div>
-        <div class="row border-top pt-3 ">
-            <h3 class="col text-end">小計NT$ 2060</h3>
-            <!-- <h3 class="col-md-1 text-center"></h3> -->
+        <div class="errorSummary" id="errorSummary" tabindex="-1" hidden>
+            <h2 class="h6">請修正以下欄位：</h2>
+            <ul></ul>
         </div>
 
-        
-            <div class="row my-5 border py-3 rounded">
-                <label for="textarea" class="mb-1">備註</label>
-                <div class="container">
-                    <textarea name="textarea" class=" container" id="" placeholder="統一編號,貨運配送附註...事項等。"></textarea>
+        <form class="checkoutForm" id="checkoutForm" novalidate>
+            <fieldset class="checkoutBox">
+                <legend>付款方式<span class="reqMark" aria-hidden="true">*</span><span class="visually-hidden">（必填）</span></legend>
+                <div class="field" data-field="payment">
+                    <div class="payOptions">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="payment" id="payOnline" value="online" required>
+                            <label class="form-check-label" for="payOnline">線上付款（信用卡／轉帳），宅配到府</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="payment" id="payPickup" value="pickup">
+                            <label class="form-check-label" for="payPickup">超商取貨付款</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="payment" id="payCod" value="cod">
+                            <label class="form-check-label" for="payCod">宅配貨到付款</label>
+                        </div>
+                    </div>
+                    <p id="payment-error" class="fieldError" hidden></p>
                 </div>
-                
+            </fieldset>
+
+            <fieldset class="checkoutBox">
+                <legend>訂購人資料</legend>
+                <div class="row g-3">
+                <div class="col-md-6 field" data-field="buyerName">
+                    <label for="buyerName" class="form-label">姓名<span class="reqMark" aria-hidden="true">*</span><span class="visually-hidden">（必填）</span></label>
+                    
+                    <input type="text" class="form-control" id="buyerName" name="buyerName" required autocomplete="name">
+                    <p id="buyerName-error" class="fieldError" hidden></p>
+                </div>
+                <div class="col-md-6 field" data-field="buyerMobile">
+                    <label for="buyerMobile" class="form-label">手機<span class="reqMark" aria-hidden="true">*</span><span class="visually-hidden">（必填）</span></label>
+                    <p id="buyerMobile-hint" class="fieldHint">10 碼數字，例如 0912345678</p>
+                    <input type="tel" class="form-control" id="buyerMobile" name="buyerMobile" required autocomplete="tel" aria-describedby="buyerMobile-hint" inputmode="numeric" maxlength="10">
+                    <p id="buyerMobile-error" class="fieldError" hidden></p>
+                </div>
+                <div class="col-md-6 field" data-field="buyerTel">
+                    <label for="buyerTel" class="form-label">市話<span class="optMark">（選填）</span></label>
+                    
+                    <input type="tel" class="form-control" id="buyerTel" name="buyerTel" autocomplete="tel">
+                    <p id="buyerTel-error" class="fieldError" hidden></p>
+                </div>
+                <div class="col-md-6 field" data-field="buyerEmail">
+                    <label for="buyerEmail" class="form-label">Email<span class="reqMark" aria-hidden="true">*</span><span class="visually-hidden">（必填）</span></label>
+                    <p id="buyerEmail-hint" class="fieldHint">訂單通知會寄到這個信箱</p>
+                    <input type="email" class="form-control" id="buyerEmail" name="buyerEmail" required autocomplete="email" aria-describedby="buyerEmail-hint">
+                    <p id="buyerEmail-error" class="fieldError" hidden></p>
+                </div>
+                </div>
+            </fieldset>
+
+            <fieldset class="checkoutBox">
+                <legend>收件人資料</legend>
+                <div class="form-check mb-3">
+                    <input class="form-check-input" type="checkbox" id="sameAsBuyer">
+                    <label class="form-check-label" for="sameAsBuyer">同訂購人</label>
+                </div>
+                <div class="row g-3">
+                <div class="col-md-6 field" data-field="receiverName">
+                    <label for="receiverName" class="form-label">姓名<span class="reqMark" aria-hidden="true">*</span><span class="visually-hidden">（必填）</span></label>
+                    
+                    <input type="text" class="form-control" id="receiverName" name="receiverName" required autocomplete="shipping name">
+                    <p id="receiverName-error" class="fieldError" hidden></p>
+                </div>
+                <div class="col-md-6 field" data-field="receiverMobile">
+                    <label for="receiverMobile" class="form-label">手機<span class="reqMark" aria-hidden="true">*</span><span class="visually-hidden">（必填）</span></label>
+                    <p id="receiverMobile-hint" class="fieldHint">10 碼數字，例如 0912345678</p>
+                    <input type="tel" class="form-control" id="receiverMobile" name="receiverMobile" required autocomplete="shipping tel" aria-describedby="receiverMobile-hint" inputmode="numeric" maxlength="10">
+                    <p id="receiverMobile-error" class="fieldError" hidden></p>
+                </div>
+                    <div class="col-12 addressGroup">
+                        <div class="row g-3">
+                <div class="col-md-9 field" data-field="receiverAddress">
+                    <label for="receiverAddress" class="form-label">地址<span class="reqMark" aria-hidden="true">*</span><span class="visually-hidden">（必填）</span></label>
+                    
+                    <input type="text" class="form-control" id="receiverAddress" name="receiverAddress" required autocomplete="shipping address-line1" placeholder="縣市、區、街道、門牌">
+                    <p id="receiverAddress-error" class="fieldError" hidden></p>
+                </div>
+                <div class="col-md-3 field" data-field="receiverZip">
+                    <label for="receiverZip" class="form-label">郵遞區號<span class="reqMark" aria-hidden="true">*</span><span class="visually-hidden">（必填）</span></label>
+                    <p id="receiverZip-hint" class="fieldHint">3 或 5 碼數字</p>
+                    <input type="text" class="form-control" id="receiverZip" name="receiverZip" required autocomplete="shipping postal-code" aria-describedby="receiverZip-hint" inputmode="numeric" maxlength="6">
+                    <p id="receiverZip-error" class="fieldError" hidden></p>
+                </div>
+                        </div>
+                    </div>
+                    <div class="col-12 storeGroup" hidden>
+                <div class=" field" data-field="pickupStore">
+                    <label for="pickupStore" class="form-label">取貨門市<span class="reqMark" aria-hidden="true">*</span><span class="visually-hidden">（必填）</span></label>
+                    <p id="pickupStore-hint" class="fieldHint">例如：7-ELEVEN 鑫高雄門市</p>
+                    <input type="text" class="form-control" id="pickupStore" name="pickupStore" required aria-describedby="pickupStore-hint">
+                    <p id="pickupStore-error" class="fieldError" hidden></p>
+                </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <div class="checkoutBox">
+                <label for="orderNote" class="form-label">備註<span class="optMark">（選填）</span></label>
+                <textarea class="form-control" id="orderNote" name="orderNote" rows="3" placeholder="統一編號、配送附註等"></textarea>
             </div>
 
+            <div class="orderSummary" aria-live="polite"></div>
+
+            <div class="btnStep d-grid gap-2 d-md-flex justify-content-md-end my-4">
+                <a class="btn btn-outline-primary" href="shoppingCart.html">上一步</a>
+                <button class="btn btn-primary" type="submit">下一步</button>
+            </div>
+        </form>
     </div>
-    <div class="container stepBtn">
-        <div class="btnStep d-grid gap-2 d-md-flex justify-content-md-end my-3">
-            <a class="btn btn-secondary text-white" href="shoppingCart.html" role="button">上一步</a>
-            <a class="btn btn-primary toComfirm" href="#" role="button">下一步</a>
-        </div>
-    </div>
+
     </main>
     <footer class="bg-primary">
         <div class="container">
@@ -308,8 +285,7 @@
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
     <script src="config.js"></script>
     <script src="./js/cart.js?v=20261215"></script>
-    <script src="/js/comfirm.js"></script>
-    <script src="/js/shipping.js"></script>
+    <script src="./js/shipping.js?v=20261215"></script>
     
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-p34f1UUtsS3wqzfto5wAAmdvj+osOnFyQFpp4Ua3gs/ZVWx6oOypYoCJhGGScy+8" crossorigin="anonymous"></script>
 
