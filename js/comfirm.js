@@ -163,7 +163,7 @@ function payAndShip() {
 
   console.log(shippingToSomeone.innerHTML);
 }
-payAndShip();
+if (shippingInfo) payAndShip();
 console.log(payAndShip);
 
 // 結帳：送訂單到課程後端，線上付款再轉到藍新金流（NewebPay）測試站
@@ -252,7 +252,7 @@ function PostToPayBill(e) {
   }
   if (!loginToken) {
     try { sessionStorage.setItem("returnTo", "comfirm.html"); } catch (err) {}
-    showPayStatus('結帳前需要先登入會員。<a href="login.html">前往登入</a>，登入後會回到這一頁。', "error");
+    showPayStatus('結帳前需要先登入會員。<a href="login.html#logIn">前往登入</a>，登入後會回到這一頁。', "error");
     return;
   }
 
@@ -266,7 +266,7 @@ function PostToPayBill(e) {
         if (/token|登入/i.test(msg)) {
           localStorage.removeItem("token");
           try { sessionStorage.setItem("returnTo", "comfirm.html"); } catch (err) {}
-          showPayStatus('登入已過期，請<a href="login.html">重新登入</a>後再結帳。', "error");
+          showPayStatus('登入已過期，請<a href="login.html#logIn">重新登入</a>後再結帳。', "error");
         } else {
           showPayStatus("訂單送出失敗：" + msg, "error");
         }

@@ -12079,3 +12079,24 @@ html {
   color: #4a2c0d;
   background: #fff;
 }
+
+.authPage {
+  max-width: 640px;
+}
+
+.authBox {
+  background-color: #fff;
+  border: 1px solid rgba(13, 12, 11, 0.12);
+  border-top: 0;
+  border-radius: 0 0 8px 8px;
+  padding: 2rem 1.5rem;
+}
+.authBox .field + .field {
+  margin-top: 1.25rem;
+}
+.authBox .form-control {
+  background-color: #fff;
+}
+.authBox .payStatus {
+  margin: 0 0 1.25rem;
+}
