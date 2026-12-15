@@ -194,6 +194,10 @@ form.addEventListener("submit", function (e) {
     shippingFee: fee,
     buyer: { name: val("buyerName"), mobile: val("buyerMobile"), tel: val("buyerTel"), email: val("buyerEmail") },
     note: val("orderNote"),
+    payment: pay,
+    zip: pay === "pickup" ? "" : val("receiverZip"),
+    address: pay === "pickup" ? val("pickupStore") : val("receiverAddress"),
+    tel: val("buyerTel"),
   };
   try {
     localStorage.setItem("shippingInfo", JSON.stringify(info));

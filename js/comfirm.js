@@ -166,77 +166,132 @@ function payAndShip() {
 payAndShip();
 console.log(payAndShip);
 
-//付款金額送金流
-const payBtn = document.querySelector(".payBtn");
-let PostPayBillAPI =
-  "https://tastynuts.rocket-coding.com/api/orderConfirmation";
+// 結帳：送訂單到課程後端，線上付款再轉到藍新金流（NewebPay）測試站
+const PostPayBillAPI = "https://tastynuts.rocket-coding.com/api/orderConfirmation";
+const NEWEBPAY_GATEWAY = "https://ccore.newebpay.com/MPG/mpg_gateway";
+const MERCHANT_ID = "MS125897385";
+// 後端的付款方式代碼：1 = 線上付款（原本專案使用的值）；其餘兩種為推測值
+const PAYMENT_CODE = { online: "1", pickup: "2", cod: "3" };
 
-let Newebpay = document.forms["Newebpay"];
+const MemberUserPayBtn = document.getElementById("MemberUserPayBtn");
+const payStatus = document.getElementById("payStatus");
 
-console.log(Newebpay);
+function showPayStatus(html, type) {
+  payStatus.className = "payStatus payStatus--" + type;
+  payStatus.innerHTML = html;
+}
 
-let MemberUserPayBtn = document.getElementById("MemberUserPayBtn");
-let PayBillData = "";
-let payBillData = {
-  order: {
-    orderPayment: "1",
-    orderStatus: "0",
-    orderShipping: "160",
-    orderRcName: "沈龜人",
-    orderRcMPhone: "0912345678",
-    orderRcHPhone: "07 3712345",
-    orderRcMail: "turtleman.little@gmail.com",
-    orderRcPostCode: "800",
-    orderRcAddress: "高雄市前鎮區復興四路12號",
-  },
-  order_info: [
-    {
-      productId: "1016",
-      productUnitPrice: "342",
-      productAmount: "2",
+function setBusy(busy) {
+  MemberUserPayBtn.disabled = busy;
+  MemberUserPayBtn.setAttribute("aria-busy", busy ? "true" : "false");
+  MemberUserPayBtn.textContent = busy ? "送出中…" : "結帳";
+}
+
+function buildOrder() {
+  const s = shippingInfo || {};
+  return {
+    order: {
+      orderPayment: PAYMENT_CODE[s.payment] || "1",
+      orderStatus: "0",
+      orderShipping: String(s.shippingFee || 0),
+      orderRcName: s.memberName || "",
+      orderRcMPhone: s.memberMoblie || "",
+      orderRcHPhone: s.tel || "",
+      orderRcMail: s.memberMail || "",
+      orderRcPostCode: s.zip || "",
+      orderRcAddress: s.address || s.memberAddress || "",
     },
-  ],
-  // order_subinfo: [
-  //   {
-  //     subscriptiontId: " 1",
-  //     subscriptioncCycle: " 雙週",
-  //     subscriptionPrice: " 1000",
-  //   },
-  // ],
-};
-console.log(token);
-console.log(payBillData);
-let license = { headers: { Authorization: `Bearer ${token}` } };
+    order_info: Cart.items().map((i) => ({
+      productId: String(i.id),
+      productUnitPrice: String(i.price),
+      productAmount: String(i.qty),
+    })),
+  };
+}
 
-function PostToPayBill() {
+function goToNewebpay(data) {
+  const form = document.createElement("form");
+  form.method = "post";
+  form.action = NEWEBPAY_GATEWAY;
+  form.name = "Newebpay";
+  const fields = {
+    MerchantID: MERCHANT_ID,
+    TradeInfo: data.TradeInfo,
+    TradeSha: data.TradeSha,
+    Version: "1.6",
+  };
+  Object.keys(fields).forEach((k) => {
+    const input = document.createElement("input");
+    input.type = "hidden";
+    input.name = k;
+    input.value = fields[k];
+    form.appendChild(input);
+  });
+  const submit = document.createElement("button");
+  submit.type = "submit";
+  submit.className = "btn btn-lg btn-primary";
+  submit.textContent = "前往付款";
+  form.appendChild(submit);
+  btnStep2Pay.innerHTML = "";
+  btnStep2Pay.appendChild(form);
+  showPayStatus("訂單已建立，請按「前往付款」到藍新金流測試站完成付款。", "ok");
+  submit.focus();
+}
+
+function PostToPayBill(e) {
+  e.preventDefault();
+  const loginToken = localStorage.getItem("token");
+
+  if (!Cart.items().length) {
+    showPayStatus('購物車目前是空的。<a href="menu.html">去逛逛</a>', "error");
+    return;
+  }
+  if (!shippingInfo || !shippingInfo.payment) {
+    showPayStatus('還沒有填寫收件資料。<a href="shipping.html">回上一步填寫</a>', "error");
+    return;
+  }
+  if (!loginToken) {
+    try { sessionStorage.setItem("returnTo", "comfirm.html"); } catch (err) {}
+    showPayStatus('結帳前需要先登入會員。<a href="login.html">前往登入</a>，登入後會回到這一頁。', "error");
+    return;
+  }
+
+  setBusy(true);
   axios
-    .post(PostPayBillAPI, payBillData, license)
+    .post(PostPayBillAPI, buildOrder(), { headers: { Authorization: `Bearer ${loginToken}` } })
     .then(function (response) {
-      console.log(response.data);
-      PayBillData = response.data;
-      let TradeInfoData = "";
-      let TradeShaData = "";
-      TradeInfoData = response.data.return2Newebpay.TradeInfo;
-      TradeShaData = response.data.return2Newebpay.TradeSha;
-      console.log(TradeInfoData);
-
-      btnStep.style.display = "hidden";
-
-      btnStep2Pay.innerHTML = `
-               <form name='Newebpay' method='post' action='https://ccore.newebpay.com/MPG/mpg_gateway'>
-               <input type='hidden' id='MerchantID' name='MerchantID' value='MS125897385'>
-               <input type='hidden' id='TradeInfo' name='TradeInfo' value='${TradeInfoData}'>
-               <input type='hidden' id='TradeSha' name='TradeSha' value='${TradeShaData}'>
-               <input type='hidden' id='Version' name='Version' value='1.6'>
-               <input class="  btn btn-lg btn-primary " type='submit' value='前往付款'>
-               </form>
-             `;
+      const res = response.data || {};
+      if (res.Status === false || res.status === false) {
+        const msg = res.Message || res.message || "訂單送出失敗。";
+        if (/token|登入/i.test(msg)) {
+          localStorage.removeItem("token");
+          try { sessionStorage.setItem("returnTo", "comfirm.html"); } catch (err) {}
+          showPayStatus('登入已過期，請<a href="login.html">重新登入</a>後再結帳。', "error");
+        } else {
+          showPayStatus("訂單送出失敗：" + msg, "error");
+        }
+        return;
+      }
+      if (shippingInfo.payment === "online") {
+        const np = res.return2Newebpay;
+        if (!np || !np.TradeInfo) {
+          showPayStatus("後端沒有回傳付款資料，暫時無法前往付款。", "error");
+          return;
+        }
+        goToNewebpay(np);
+      } else {
+        // 取貨付款／貨到付款：不用線上付款，直接完成訂單
+        Cart.clear ? Cart.clear() : localStorage.removeItem("tastyNutsCart");
+        window.location.href = "sucess.html";
+      }
     })
     .catch(function (error) {
-      console.log(error);
+      console.error(error);
+      showPayStatus("無法連線到訂單伺服器，請稍後再試。", "error");
+    })
+    .finally(function () {
+      setBusy(false);
     });
-
-  // if(payBtn == )
 }
-console.log(PostToPayBill);
+
 MemberUserPayBtn.addEventListener("click", PostToPayBill);

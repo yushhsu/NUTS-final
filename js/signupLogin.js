@@ -65,7 +65,9 @@ function logIncheck() {
       if (res.data.status) {
         //存token
         localStorage.setItem("token", res.data.token);
-        window.location.href = "ordercheck.html";
+        let back = "";
+        try { back = sessionStorage.getItem("returnTo") || ""; sessionStorage.removeItem("returnTo"); } catch (err) {}
+        window.location.href = back === "comfirm.html" ? "comfirm.html" : "ordercheck.html";
       } else {
         alert("此帳號不存在或帳號密碼錯誤");
       }

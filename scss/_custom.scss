@@ -865,3 +865,15 @@ html { scroll-padding-top: 110px; }
     text-decoration: underline;
     text-underline-offset: 3px;
 }
+
+// Checkout status message on the confirm page
+.payStatus {
+    margin: 1.5rem 0 0;
+    padding: .875rem 1rem;
+    border-radius: .5rem;
+    border: 1px solid currentColor;
+    &:empty { display: none; }
+    a { color: inherit; font-weight: 700; text-decoration: underline; }
+}
+.payStatus--error { color: #a8211a; background: #fdf1ef; }
+.payStatus--ok { color: $brown-dark; background: #fff; }

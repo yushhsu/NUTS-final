@@ -12050,3 +12050,28 @@ html {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+.payStatus {
+  margin: 1.5rem 0 0;
+  padding: 0.875rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid currentColor;
+}
+.payStatus:empty {
+  display: none;
+}
+.payStatus a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.payStatus--error {
+  color: #a8211a;
+  background: #fdf1ef;
+}
+
+.payStatus--ok {
+  color: #4a2c0d;
+  background: #fff;
+}
